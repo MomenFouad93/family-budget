@@ -87,6 +87,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
 .sp .hint{margin:2px 0 4px}
 body.sv .kpis{display:none}
 .big{font-size:18px;font-weight:700}
+.sel2{display:flex;gap:8px;margin:4px 0 6px}
+.sel2 select{flex:1;min-width:0;padding:6px 8px;font-size:14px}
 #cptbl{overflow-x:auto;background:#fff;color:#111;padding:6px;border-radius:8px;margin-bottom:10px}
 #cptbl table{width:100%}
 </style>
@@ -113,6 +115,9 @@ body.sv .kpis{display:none}
 'use strict';
 var KEY='tripbudget_v2';
 var CURS=['EUR','EGP','USD'];
+var CATS=[['food','أكل'],['supermarket','سوبر ماركت'],['drinks','مشروبات'],['shopping','شوبينج'],['hotel','أوتيل وإقامة'],['transport','مواصلات'],['other','أخرى']];
+function catName(c){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===c)return CATS[i][1];return 'أخرى';}
+function catOpts(sel){return CATS.map(function(c){return '<option value="'+c[0]+'"'+(sel===c[0]?' selected':'')+'>'+c[1]+'</option>';}).join('');}
 var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var DOW=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function $(s){return document.querySelector(s);}
@@ -209,6 +214,7 @@ function ensureSplit(){
   p.entries.forEach(function(e){
     var iid=parseInt(e.id,10);if(!(iid>0)||seen[iid])iid=S.nid++;seen[iid]=1;e.id=iid;
     e.payer=e.payer==='him'?'him':'me';
+    if(!CATS.some(function(c){return c[0]===e.cat;}))e.cat='other';
     if(CURS.indexOf(e.cur)<0)e.cur='EUR';
     var av=typeof e.amount==='number'?e.amount:(e.amount==null?null:parseAmt(String(e.amount)));e.amount=(av!=null&&isFinite(av))?av:null;
     var pc=parseFloat(e.pct);e.pct=isFinite(pc)?Math.max(0,Math.min(100,pc)):50;
@@ -218,21 +224,33 @@ function ensureSplit(){
   patchSplit();
 }
 function patchSplit(){
-  var p=S.split;if((p.patch||0)>=1)return;
-  var N=p.name;
-  var pre=[
-    {k:'train',label:'القطر: باريس إلى برشلونة (148 + 78)',payer:'me',amount:226,cur:'EUR',card:'Visa بتاعتي',pct:50,note:'11 ديسمبر باريس أوسترليتز إلى بيربنيان 148، و12 ديسمبر بيربنيان إلى برشلونة ساتنس 78'},
-    {k:'bcn2',label:'أوتيل برشلونة رقم 2',payer:'me',amount:3226.88,cur:'EGP',card:'Visa جنيه (مصر)',pct:50,note:'ليلة واحدة. شامل الضرائب بعد كوبون الحجز الأول، من إيصال الحجز'},
-    {k:'bcn2tax',label:'ضريبة إقامة أوتيل برشلونة رقم 2 (7.11 × 2)',payer:'me',amount:14.22,cur:'EUR',card:'Visa بتاعتي',pct:50,note:'7.11 يورو للفرد فوق إجمالي الحجز'},
-    {k:'olivia',label:'أوتيل أوليفيا بلازا (برشلونة رقم 1)',payer:'him',amount:510,cur:'EUR',card:'كاش',pct:50,note:'اتدفع كاش من فلوس '+N}
-  ];
-  pre.forEach(function(d){
+  var p=S.split,N=p.name;
+  function add(d){
     if(p.entries.some(function(e){return e.k===d.k;}))return;
     var ex=d.k==='train'?p.entries.find(function(e){return !e.k&&e.label==='القطر'&&e.amount==null;}):null;
-    if(ex){Object.assign(ex,d);ex.k='train';return;}
-    d.id=S.nid++;d.day='';d.rate=null;p.entries.push(d);
-  });
-  p.patch=1;
+    if(ex){Object.assign(ex,d);return;}
+    d.id=S.nid++;d.day='';d.rate=null;d.pct=50;p.entries.push(d);
+  }
+  if((p.patch||0)<1){
+    add({k:'train',label:'القطر: باريس إلى برشلونة (148 + 78)',payer:'me',amount:226,cur:'EUR',card:'Visa بتاعتي',cat:'transport',note:'11 ديسمبر باريس أوسترليتز إلى بيربنيان 148، و12 ديسمبر بيربنيان إلى برشلونة ساتنس 78'});
+    add({k:'bcn2',label:'أوتيل برشلونة رقم 2',payer:'me',amount:3226.88,cur:'EGP',card:'Visa جنيه (مصر)',cat:'hotel',note:'ليلة واحدة. شامل الضرائب بعد كوبون الحجز الأول، من إيصال الحجز'});
+    add({k:'bcn2tax',label:'ضريبة إقامة أوتيل برشلونة رقم 2 (7.11 × 2)',payer:'me',amount:14.22,cur:'EUR',card:'Visa بتاعتي',cat:'hotel',note:'7.11 يورو للفرد فوق إجمالي الحجز'});
+    add({k:'olivia',label:'أوتيل أوليفيا بلازا (برشلونة رقم 1)',payer:'him',amount:510,cur:'EUR',card:'كاش',cat:'hotel',note:'اتدفع كاش من فلوس '+N});
+    p.patch=1;
+  }
+  if((p.patch||0)<2){
+    var cm={train:'transport',bcn2:'hotel',bcn2tax:'hotel',olivia:'hotel'};
+    p.entries.forEach(function(e){if(e.k&&cm[e.k]&&e.cat==='other')e.cat=cm[e.k];});
+    p.patch=2;
+  }
+  if((p.patch||0)<3){
+    add({k:'r_eci',label:'El Corte Inglés كافيتريا',payer:'me',amount:12.15,cur:'EUR',card:'Visa بتاعتي',cat:'food',note:'12 ديسمبر 17:59. شوكولاتة وبيتزا وتشوروس'});
+    add({k:'r_coa1',label:'Coaliment لويس كومبانيس (1)',payer:'me',amount:38.67,cur:'EUR',card:'Visa بتاعتي',cat:'supermarket',note:'13 ديسمبر 04:52. حلويات وشوكولاتة وساندوتش'});
+    add({k:'r_coa2',label:'Coaliment لويس كومبانيس (2)',payer:'me',amount:24.01,cur:'EUR',card:'Visa بتاعتي',cat:'supermarket',note:'13 ديسمبر 04:53. مفيش إيصال كارت للبند ده، الكارت مفترض'});
+    add({k:'r_kfcb',label:'KFC برشلونيتا: آيس كريم',payer:'me',amount:7.60,cur:'EUR',card:'Visa بتاعتي',cat:'food',note:'13 ديسمبر 14:12'});
+    add({k:'r_carr',label:'Carrefour Market رامبلاس',payer:'me',amount:59.54,cur:'EUR',card:'Visa بتاعتي',cat:'supermarket',note:'14 ديسمبر 19:52. معظمها شوكولاتة وحلويات'});
+    p.patch=3;
+  }
 }
 ensureSplit();
 function save(){
@@ -333,6 +351,13 @@ function live(){
         html=ks.length?ks.map(function(k2){var q=k2.split('|');
           return '<div class="row2"><span>'+esc(q[0])+' <span class="hint">('+(q[1]==='me'?'دفعت أنا':'دفع '+esc(N3))+')</span></span><b class="num">'+fc(C3.cards[k2],q[2])+'</b></div>';}).join(''):'<span class="hint">لسه مفيش بنود.</span>';
         break;}
+      case 'spcats':{
+        var N4=S.split.name,cc={},cl=[];
+        S.split.entries.forEach(function(e){if(e.amount==null)return;var o=cc[e.cat]||(cc[e.cat]={tot:0,net:0});o.tot+=spEUR(e,e.amount);o.net+=spEUR(e,spDelta(e));});
+        CATS.forEach(function(c){var o=cc[c[0]];if(!o)return;
+          var s=Math.abs(o.net)<0.005?'متعادل':spWho(o.net,N4)+'<span class="num">'+m(Math.abs(o.net))+'</span></span>';
+          cl.push('<div class="dl"><div class="row2"><b>'+c[1]+'</b><span class="num">'+m(o.tot)+'</span></div><div class="hint">'+s+'</div></div>');});
+        html=cl.length?cl.join(''):'<span class="hint">لسه مفيش بنود.</span>';break;}
       case 'speff':{
         var ex1=S.split.entries.find(function(z){return String(z.id)===k[1];});
         if(!ex1)break;
@@ -427,10 +452,14 @@ function ppHTML(){
 }
 function spRow(e){
   var N=esc(S.split.name);
-  var sp=e.pct===50?'نص بنص':(e.pct===0?'كله عليا':(e.pct===100?'كله على '+N:'نصيب '+N+' '+f(e.pct)+'%'));
-  var meta=[e.payer==='me'?'دفعت أنا':'دفع '+N,e.card?esc(e.card):'',e.day?dayName(e.day):'',sp].filter(Boolean).join(' · ');
+  var meta=[e.payer==='me'?'دفعت أنا':'دفع '+N,e.card?esc(e.card):'',e.day?dayName(e.day):''].filter(Boolean).join(' · ');
+  var po=[[50,'نص بنص'],[0,'كله عليا'],[100,'كله على '+S.split.name]];
+  if(e.pct!==50&&e.pct!==0&&e.pct!==100)po.push([e.pct,'نصيب '+S.split.name+' '+f(e.pct)+'%']);
+  var psel='<select data-sp="pct" data-id="'+e.id+'">'+po.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===e.pct?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>';
+  var csel='<select data-sp="cat" data-id="'+e.id+'">'+catOpts(e.cat)+'</select>';
   return '<div class="sp"><div class="top2"><b>'+esc(e.label||'بند')+'</b><b class="num">'+(e.amount==null?'—':fc(e.amount,e.cur))+'</b></div>'+
     '<div class="hint">'+meta+(e.rate?' · سعر '+f(e.rate):'')+(e.note?' · '+esc(e.note):'')+'</div>'+
+    '<div class="sel2">'+csel+psel+'</div>'+
     '<div class="top2"><span data-live="speff|'+e.id+'"></span><span><button class="btn s" data-act="spedit" data-id="'+e.id+'">تعديل</button><button class="x" data-act="spdel" data-id="'+e.id+'" aria-label="حذف">✕</button></span></div></div>';
 }
 function spHTML(){
@@ -440,6 +469,7 @@ function spHTML(){
   h+='<section class="card"><h3>لو هتسووا كل عملة لوحدها</h3><div data-live="spcur"></div></section>';
   h+='<div class="acts"><button class="btn" data-act="spadd" data-v="me">+ دفعت أنا</button><button class="btn" data-act="spadd" data-v="him">+ دفع '+N+'</button></div>';
   h+='<section class="card"><h3>البنود ('+P.entries.length+')</h3>'+(P.entries.length?P.entries.map(spRow).join(''):'<div class="hint">لسه مفيش بنود.</div>')+'</section>';
+  h+='<section class="card"><h3>حسب النوع (باليورو)</h3><div data-live="spcats"></div></section>';
   h+='<section class="card"><h3>حسب الكارت</h3><div data-live="spcards"></div></section>';
   h+='<section class="card"><h3>أسعار الصرف والاسم</h3>'+
     '<label class="fl">اسم الشخص التاني</label><input data-g="spname" value="'+esc(P.name)+'">'+
@@ -457,6 +487,7 @@ function spSheet(e,preset){
   ['Visa جنيه (مصر)','Visa يورو','Visa دولار','كاش'].forEach(function(c){if(cards.indexOf(c)<0)cards.push(c);});
   openSheet(isNew?'بند جديد':'تعديل البند',
     '<label class="fl">الوصف</label><input id="sp_label" value="'+esc(e.label)+'" placeholder="مثلا: القطر أو عشا">'+
+    '<label class="fl">النوع</label><select id="sp_cat">'+catOpts(e.cat||'other')+'</select>'+
     '<label class="fl">مين دفع</label><select id="sp_payer"><option value="me"'+(e.payer==='me'?' selected':'')+'>أنا</option><option value="him"'+(e.payer==='him'?' selected':'')+'>'+N+'</option></select>'+
     '<label class="fl">المبلغ</label><input id="sp_amt" inputmode="decimal" dir="ltr" style="text-align:center" placeholder="0.00" value="'+(e.amount==null?'':esc(e.amount))+'">'+
     '<label class="fl">العملة</label><select id="sp_cur">'+CURS.map(function(c){return '<option value="'+c+'"'+(e.cur===c?' selected':'')+'>'+(c==='EUR'?'EUR يورو':c==='EGP'?'EGP جنيه مصري':'USD دولار')+'</option>';}).join('')+'</select>'+
@@ -475,7 +506,10 @@ function spText(){
     if(e.amount==null)return;
     t+='\n- '+(e.label||'بند')+': '+fc(e.amount,e.cur)+' · '+(e.payer==='me'?'دفعت أنا':'دفع '+N)+(e.card?' ('+e.card+')':'')+(e.day?' · '+dayName(e.day):'')+' · نصيب '+N+' '+f(e.pct)+'%';
   });
-  t+='\n\nحسب العملة:\n';
+  var cc={};P.entries.forEach(function(e){if(e.amount==null)return;var o=cc[e.cat]||(cc[e.cat]={tot:0,net:0});o.tot+=spEUR(e,e.amount);o.net+=spEUR(e,spDelta(e));});
+  t+='\n\nحسب النوع (باليورو):\n';
+  CATS.forEach(function(c){var o=cc[c[0]];if(o)t+='  '+c[1]+': '+f(o.tot)+' EUR\n';});
+  t+='\nحسب العملة:\n';
   CURS.forEach(function(c){var b=C.byCur[c];if(!b)return;
     t+='  '+c+': '+(Math.abs(b.net)<0.005?'متعادل':(b.net>0?N+' يدي أنا ':'أنا أدي '+N+' ')+fc(Math.abs(b.net),c))+'\n';});
   t+='\nالصافي بالتحويل لليورو: '+(Math.abs(C.net)<0.005?'متعادل':(C.net>0?N+' يدي أنا ':'أنا أدي '+N+' ')+f(Math.abs(C.net))+' EUR')+'\n';
@@ -666,7 +700,7 @@ document.addEventListener('click',function(ev){
       if(sa>1e9){toast('المبلغ كبير قوي');break;}
       var pc=parseAmt(val('sp_pct'));if(pc==null||!isFinite(pc))pc=50;pc=Math.max(0,Math.min(100,pc));
       var sr=parseAmt(val('sp_rate')),sc=val('sp_cur');if(CURS.indexOf(sc)<0)sc='EUR';
-      var so={label:val('sp_label').trim(),payer:val('sp_payer')==='him'?'him':'me',amount:sa,cur:sc,card:val('sp_card').trim().replace(/\|/g,'/'),pct:pc,day:val('sp_day'),rate:(sr&&sr>0)?sr:null,note:val('sp_note').trim()};
+      var so={cat:val('sp_cat'),label:val('sp_label').trim(),payer:val('sp_payer')==='him'?'him':'me',amount:sa,cur:sc,card:val('sp_card').trim().replace(/\|/g,'/'),pct:pc,day:val('sp_day'),rate:(sr&&sr>0)?sr:null,note:val('sp_note').trim()};
       if(sheetCtx.spid!=null){var sx=SP.entries.find(function(z){return z.id===sheetCtx.spid;});if(sx)Object.assign(sx,so);}
       else{so.id=S.nid++;SP.entries.push(so);}
       save();closeSheet();renderMain();toast('اتحفظ');break;}
@@ -748,6 +782,13 @@ document.addEventListener('change',function(ev){
   var el=ev.target;
   if(el.dataset&&el.dataset.g==='spname'){S.split.name=el.value.trim()||'ستيفان';save();var nb=document.querySelector('#nav [data-v="sp"]');if(nb)nb.textContent='🤝 حساب '+S.split.name;return;}
   if(el.dataset&&(el.dataset.g==='rateEGP'||el.dataset.g==='rateUSD')){el.value=S.split.rates[el.dataset.g.slice(4)];return;}
+  if(el.dataset&&el.dataset.sp&&el.dataset.id){
+    var se2=S.split.entries.find(function(z){return String(z.id)===el.dataset.id;});
+    if(se2){if(el.dataset.sp==='cat'&&CATS.some(function(c){return c[0]===el.value;}))se2.cat=el.value;
+      else if(el.dataset.sp==='pct'){var pv=parseFloat(el.value);if(isFinite(pv))se2.pct=Math.max(0,Math.min(100,pv));}
+      save();live();}
+    return;
+  }
   if(el.dataset&&el.dataset.f==='ppl'&&el.dataset.id){
     var q=S.entries.find(function(x){return String(x.id)===el.dataset.id;});
     if(q){q.ppl=parseInt(el.value,10)||1;save();live();}
