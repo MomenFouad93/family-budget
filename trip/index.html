@@ -215,6 +215,24 @@ function ensureSplit(){
     e.card=String(e.card||'');e.label=String(e.label||'');e.note=String(e.note||'');e.day=/^\d{4}-\d{2}-\d{2}$/.test(String(e.day||''))?String(e.day):'';
     var rv=typeof e.rate==='number'?e.rate:(e.rate==null?null:parseAmt(String(e.rate)));e.rate=(rv!=null&&rv>0&&isFinite(rv))?rv:null;
   });
+  patchSplit();
+}
+function patchSplit(){
+  var p=S.split;if((p.patch||0)>=1)return;
+  var N=p.name;
+  var pre=[
+    {k:'train',label:'القطر: باريس إلى برشلونة (148 + 78)',payer:'me',amount:226,cur:'EUR',card:'Visa بتاعتي',pct:50,note:'11 ديسمبر باريس أوسترليتز إلى بيربنيان 148، و12 ديسمبر بيربنيان إلى برشلونة ساتنس 78'},
+    {k:'bcn2',label:'أوتيل برشلونة رقم 2',payer:'me',amount:3226.88,cur:'EGP',card:'Visa جنيه (مصر)',pct:50,note:'ليلة واحدة. شامل الضرائب بعد كوبون الحجز الأول، من إيصال الحجز'},
+    {k:'bcn2tax',label:'ضريبة إقامة أوتيل برشلونة رقم 2 (7.11 × 2)',payer:'me',amount:14.22,cur:'EUR',card:'Visa بتاعتي',pct:50,note:'7.11 يورو للفرد فوق إجمالي الحجز'},
+    {k:'olivia',label:'أوتيل أوليفيا بلازا (برشلونة رقم 1)',payer:'him',amount:510,cur:'EUR',card:'كاش',pct:50,note:'اتدفع كاش من فلوس '+N}
+  ];
+  pre.forEach(function(d){
+    if(p.entries.some(function(e){return e.k===d.k;}))return;
+    var ex=d.k==='train'?p.entries.find(function(e){return !e.k&&e.label==='القطر'&&e.amount==null;}):null;
+    if(ex){Object.assign(ex,d);ex.k='train';return;}
+    d.id=S.nid++;d.day='';d.rate=null;p.entries.push(d);
+  });
+  p.patch=1;
 }
 ensureSplit();
 function save(){
