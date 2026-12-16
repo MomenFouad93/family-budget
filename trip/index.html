@@ -87,8 +87,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
 .sp .hint{margin:2px 0 4px}
 body.sv .kpis{display:none}
 .big{font-size:18px;font-weight:700}
-.sel2{display:flex;gap:8px;margin:4px 0 6px}
-.sel2 select{flex:1;min-width:0;padding:6px 8px;font-size:14px}
+.sel2{display:flex;gap:6px;margin:4px 0 6px}
+.sel2 select{flex:1;min-width:0;padding:6px 4px;font-size:13px}
 #cptbl{overflow-x:auto;background:#fff;color:#111;padding:6px;border-radius:8px;margin-bottom:10px}
 #cptbl table{width:100%}
 </style>
@@ -250,6 +250,31 @@ function patchSplit(){
     add({k:'r_kfcb',label:'KFC برشلونيتا: آيس كريم',payer:'me',amount:7.60,cur:'EUR',card:'Visa بتاعتي',cat:'food',note:'13 ديسمبر 14:12'});
     add({k:'r_carr',label:'Carrefour Market رامبلاس',payer:'me',amount:59.54,cur:'EUR',card:'Visa بتاعتي',cat:'supermarket',note:'14 ديسمبر 19:52. معظمها شوكولاتة وحلويات'});
     p.patch=3;
+  }
+  if((p.patch||0)<4){
+    var cslot=S.entries.find(function(x){return x.tab==='taxi'&&x.day==='2026-12-11'&&String(x.label).indexOf('16 ديسمبر')>=0;});
+    var cnote='Uber فان. 16 ديسمبر 10:24. ميدان كتالونيا إلى مطار برشلونة T1. حساب الشركة (بيزنس تريب)';
+    if(cslot&&cslot.amount==null){cslot.amount=45.97;cslot.note=cnote;}
+    else S.entries.push({id:S.nid++,tab:'taxi',day:'2026-12-11',label:'تاكسي 16 ديسمبر (محسوب على يوم 11)',amount:45.97,note:cnote});
+    var R=[
+      ['u_0712a','2026-12-07','Uber: مطار CDG T1 إلى Suresnes',26.72,'7 ديسمبر 15:26. Wait & Save'],
+      ['u_0712b','2026-12-07','Uber: Suresnes إلى برج إيفل',13.75,'7 ديسمبر 19:26. Wait & Save'],
+      ['u_0712c','2026-12-07','Uber: الشانزليزيه إلى Suresnes',12.16,'7 ديسمبر 22:05. Wait & Save'],
+      ['u_0912a','2026-12-09','Uber: Suresnes إلى بلاس فاندوم',21.10,'9 ديسمبر 19:16. Wait & Save'],
+      ['u_0912b','2026-12-09','Uber: Rue Coquillière إلى Suresnes',38.07,'9 ديسمبر 23:21. Wait & Save'],
+      ['u_1012a','2026-12-10','Uber: Suresnes إلى La Défense',11.96,'10 ديسمبر 21:08. UberX'],
+      ['u_1112a','2026-12-11','Uber: Suresnes إلى Place des Pyramides',19.95,'11 ديسمبر 11:40. UberX'],
+      ['u_1112b','2026-12-11','Uber: Montmartre إلى Suresnes',29.98,'11 ديسمبر 17:47. Priority'],
+      ['u_1112c','2026-12-11','Uber: Suresnes إلى Quai d\'Austerlitz',42.83,'11 ديسمبر 19:06. UberXL'],
+      ['b_1112a','2026-12-11','عجلة كهربا (باريس) 13:51',5.20,'11 ديسمبر 13:51'],
+      ['b_1112b','2026-12-11','عجلة كهربا (باريس) 14:42',6.95,'11 ديسمبر 14:42'],
+      ['b_1112c','2026-12-11','عجلة كهربا (باريس) 15:39',8.35,'11 ديسمبر 15:39'],
+      ['u_1212a','','Uber برشلونة: Dolors Batlle إلى ميدان كتالونيا',11.11,'12 ديسمبر 13:02. UberX'],
+      ['b_1312a','','عجلة كهربا (برشلونة)',9.08,'13 ديسمبر 16:32. 3.5 كم، 27 دقيقة']
+    ];
+    R.forEach(function(r){add({k:r[0],label:r[2],payer:'me',amount:r[3],cur:'EUR',card:'',cat:'transport',note:r[4]});
+      var q=p.entries.find(function(e){return e.k===r[0];});if(q&&!q.day)q.day=r[1];});
+    p.patch=4;
   }
 }
 ensureSplit();
@@ -452,14 +477,15 @@ function ppHTML(){
 }
 function spRow(e){
   var N=esc(S.split.name);
-  var meta=[e.payer==='me'?'دفعت أنا':'دفع '+N,e.card?esc(e.card):'',e.day?dayName(e.day):''].filter(Boolean).join(' · ');
+  var meta=[e.card?esc(e.card):'',e.day?dayName(e.day):''].filter(Boolean).join(' · ');
   var po=[[50,'نص بنص'],[0,'كله عليا'],[100,'كله على '+S.split.name]];
   if(e.pct!==50&&e.pct!==0&&e.pct!==100)po.push([e.pct,'نصيب '+S.split.name+' '+f(e.pct)+'%']);
   var psel='<select data-sp="pct" data-id="'+e.id+'">'+po.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===e.pct?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>';
   var csel='<select data-sp="cat" data-id="'+e.id+'">'+catOpts(e.cat)+'</select>';
+  var qsel='<select data-sp="payer" data-id="'+e.id+'"><option value="me"'+(e.payer==='me'?' selected':'')+'>دفعت أنا</option><option value="him"'+(e.payer==='him'?' selected':'')+'>دفع '+N+'</option></select>';
   return '<div class="sp"><div class="top2"><b>'+esc(e.label||'بند')+'</b><b class="num">'+(e.amount==null?'—':fc(e.amount,e.cur))+'</b></div>'+
     '<div class="hint">'+meta+(e.rate?' · سعر '+f(e.rate):'')+(e.note?' · '+esc(e.note):'')+'</div>'+
-    '<div class="sel2">'+csel+psel+'</div>'+
+    '<div class="sel2">'+qsel+csel+psel+'</div>'+
     '<div class="top2"><span data-live="speff|'+e.id+'"></span><span><button class="btn s" data-act="spedit" data-id="'+e.id+'">تعديل</button><button class="x" data-act="spdel" data-id="'+e.id+'" aria-label="حذف">✕</button></span></div></div>';
 }
 function spHTML(){
@@ -785,6 +811,7 @@ document.addEventListener('change',function(ev){
   if(el.dataset&&el.dataset.sp&&el.dataset.id){
     var se2=S.split.entries.find(function(z){return String(z.id)===el.dataset.id;});
     if(se2){if(el.dataset.sp==='cat'&&CATS.some(function(c){return c[0]===el.value;}))se2.cat=el.value;
+      else if(el.dataset.sp==='payer'){se2.payer=el.value==='him'?'him':'me';}
       else if(el.dataset.sp==='pct'){var pv=parseFloat(el.value);if(isFinite(pv))se2.pct=Math.max(0,Math.min(100,pv));}
       save();live();}
     return;
