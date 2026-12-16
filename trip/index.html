@@ -276,6 +276,21 @@ function patchSplit(){
       var q=p.entries.find(function(e){return e.k===r[0];});if(q&&!q.day)q.day=r[1];});
     p.patch=4;
   }
+  if((p.patch||0)<5){
+    var s7=S.entries.find(function(x){return x.tab==='taxi'&&x.day==='2026-12-07'&&String(x.label).indexOf('مصر')>=0;});
+    var n7='Uber. 7 ديسمبر 6:35 ص. Terminal 3 Departure. 329.95 جنيه بسعر 57.5. دفعتها أنا';
+    if(s7&&s7.amount==null){s7.amount=5.74;s7.note=n7;}
+    else S.entries.push({id:S.nid++,tab:'taxi',day:'2026-12-07',label:'تاكسي مطار مصر (Uber)',amount:5.74,note:n7});
+    [8.00,6.60,1.05].forEach(function(v,i){
+      S.entries.push({id:S.nid++,tab:'taxi',day:'2026-12-11',label:'عجلة كهربا '+(i+1)+' (باريس)',amount:v,note:'11 ديسمبر. دفعتها أنا من تطبيق العجل'});
+    });
+    p.entries=p.entries.filter(function(e){return !/^b_1112/.test(e.k||'');});
+    var bb=p.entries.find(function(e){return e.k==='b_1312a';});
+    if(bb){bb.amount=9.05;bb.note='13 ديسمبر 16:33. 3.5 كم، 27 دقيقة';}
+    add({k:'u_1312b',label:'Uber برشلونة: فندق Olívia Plaza',payer:'me',amount:9.96,cur:'EUR',card:'',cat:'transport',note:'13 ديسمبر 18:35. UberX'});
+    add({k:'u_1312c',label:'Uber برشلونة: Shôko',payer:'me',amount:9.51,cur:'EUR',card:'',cat:'transport',note:'13 ديسمبر 23:54. UberX'});
+    p.patch=5;
+  }
 }
 ensureSplit();
 function save(){
