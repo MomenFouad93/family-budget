@@ -81,7 +81,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
 .pp{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 0}
 .pp .lab2{flex:1;min-width:0;font-size:14px}
 .pp .dsel{margin:0}
-.pshare{white-space:nowrap;font-size:14px}
+.pshare{white-space:nowrap;font-size:14px;text-align:left}
+.prem{font-size:12px;margin-top:2px}
 .sp{border-top:1px solid var(--line);padding:9px 0}
 .sp:first-of-type{border-top:0}
 .sp .hint{margin:2px 0 4px}
@@ -291,6 +292,32 @@ function patchSplit(){
     add({k:'u_1312c',label:'Uber برشلونة: Shôko',payer:'me',amount:9.51,cur:'EUR',card:'',cat:'transport',note:'13 ديسمبر 23:54. UberX'});
     p.patch=5;
   }
+  if((p.patch||0)<6){
+    var GEN=/^تاكسي \d+$/;
+    var fillTaxi=function(day,lab,amount,note,pat){
+      var es=S.entries.filter(function(x){return x.tab==='taxi'&&x.day===day&&x.amount==null;});
+      var t=pat?es.find(function(x){return String(x.label).indexOf(pat)>=0;}):null;
+      if(!t)t=es.find(function(x){return GEN.test(x.label);});
+      if(t){if(GEN.test(t.label))t.label=lab;t.amount=amount;t.note=note;t.ppl=2;}
+      else S.entries.push({id:S.nid++,tab:'taxi',day:day,label:lab,amount:amount,note:note,ppl:2});
+    };
+    [['2026-12-07','Uber: مطار CDG T1 إلى Suresnes',26.72,'7 ديسمبر 15:26. Wait & Save','مطار فرنسا'],
+     ['2026-12-07','Uber: Suresnes إلى برج إيفل',13.75,'7 ديسمبر 19:26. Wait & Save'],
+     ['2026-12-07','Uber: الشانزليزيه إلى Suresnes',12.16,'7 ديسمبر 22:05. Wait & Save'],
+     ['2026-12-09','Uber: Suresnes إلى بلاس فاندوم',21.10,'9 ديسمبر 19:16. Wait & Save'],
+     ['2026-12-09','Uber: Rue Coquillière إلى Suresnes',38.07,'9 ديسمبر 23:21. Wait & Save'],
+     ['2026-12-10','Uber: Suresnes إلى La Défense',11.96,'10 ديسمبر 21:08. UberX'],
+     ['2026-12-11','Uber: Suresnes إلى Quai d\'Austerlitz (محطة القطر)',42.83,'11 ديسمبر 19:06. UberXL','من فرنسا للمطار'],
+     ['2026-12-11','Uber: Suresnes إلى Place des Pyramides',19.95,'11 ديسمبر 11:40. UberX'],
+     ['2026-12-11','Uber: Montmartre إلى Suresnes',29.98,'11 ديسمبر 17:47. Priority']
+    ].forEach(function(r){fillTaxi(r[0],r[1],r[2],r[3]+'. بينك وبين ستيفان نص بنص',r[4]);});
+    S.entries.forEach(function(x){
+      var one=(parseInt(x.ppl,10)||1)<2;
+      if(x.tab==='taxi'&&S.days.indexOf(x.day)>=0&&one&&(String(x.label).indexOf('عجلة كهربا')===0||String(x.label).indexOf('16 ديسمبر')>=0))x.ppl=2;
+      if(x.tab==='food'&&S.days.indexOf(x.day)>=0&&one&&x.amount!=null&&x.amount>=13)x.ppl=2;
+    });
+    p.patch=6;
+  }
 }
 ensureSplit();
 function save(){
@@ -362,6 +389,11 @@ function live(){
       case 'pday':txt=m(shareDay(k[1]));break;
       case 'share':x=S.entries.find(function(e){return String(e.id)===k[1];});txt=x?m(sh(x)):'';break;
       case 'pspent':txt=m(shareTabDay(k[1],k[2]));break;
+      case 'prem':
+        x=S.entries.find(function(e){return String(e.id)===k[1];});if(!x)break;t=tabById(x.tab);if(!t)break;
+        var cum=0,fin=false;S.entries.forEach(function(e){if(!fin&&e.tab===x.tab&&e.day===x.day&&e.amount!=null){cum+=sh(e);if(e.id===x.id)fin=true;}});
+        html=num(t.budget)-cum<-0.004?'<span class="neg">عدّيت بعده <span class="num">'+m(cum-num(t.budget))+'</span></span>':'فاضل بعده <span class="num">'+m(num(t.budget)-cum)+'</span>';
+        break;
       case 'pstat':
         t=tabById(k[1]);if(!t)break;x=shareTabDay(k[1],k[2]);
         if(x>num(t.budget)+0.004)html='<span class="neg">نصيبك عدّى الحد بـ <span class="num">'+m(x-t.budget)+'</span></span>';
@@ -471,10 +503,10 @@ function sumHTML(){
 function ppRow(e){
   return '<div class="pp"><div class="lab2"><div>'+esc(e.label||'بند')+'</div><div class="hint num">'+m(num(e.amount))+'</div></div>'+
     '<div class="dsel"><span>كنتوا:</span><select data-id="'+e.id+'" data-f="ppl">'+[1,2,3,4].map(function(n){return '<option value="'+n+'"'+((parseInt(e.ppl,10)||1)===n?' selected':'')+'>'+n+'</option>';}).join('')+'</select></div>'+
-    '<div class="pshare">نصيبي <b class="num" data-live="share|'+e.id+'"></b></div></div>';
+    '<div class="pshare">نصيبي <b class="num" data-live="share|'+e.id+'"></b><div class="hint prem" data-live="prem|'+e.id+'"></div></div></div>';
 }
 function ppHTML(){
-  var h='<section class="card"><h3>للفرد</h3><p class="hint" style="margin:0 0 6px">اختار كنتوا كام واحد في كل بند. المبلغ بيتقسم على العدد ونصيبك بيتقارن بحد اليوم. الملخص والسلفة بيفضلوا على المبلغ المدفوع كله.</p>'+
+  var h='<section class="card"><h3>للفرد</h3><p class="hint" style="margin:0 0 6px">اختار كنتوا كام واحد في كل بند. المبلغ بيتقسم على العدد ونصيبك بيتقارن بحد اليوم، وتحت كل بند بيبان فاضل لك كام بعده. الملخص والسلفة بيفضلوا على المبلغ المدفوع كله.</p>'+
     '<div class="row2"><span>نصيبي من التاكسي والأكل</span><b class="num" data-live="myshare"></b></div>'+
     '<div class="row2"><span>الحدود الكلية للأيام</span><b class="num" data-live="mylimit"></b></div>'+
     '<div class="msg" data-live="pmsg"></div></section>';
