@@ -1,0 +1,28 @@
+{
+  "name": "bayt",
+  "version": "2026.12.19",
+  "private": true,
+  "type": "module",
+  "description": "بيتنا — family organizer (Cloudflare Worker + D1 + KV + Workers AI)",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "wrangler": "^4.45.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "قاعدة بيانات بيتنا (D1) — بتتعمل لوحدها، سيب الاسم زي ما هو. The app database (D1); created automatically, keep the default name."
+      },
+      "FILES": {
+        "description": "مكان حفظ الملفات والصور (KV) — بيتعمل لوحده. Storage for uploaded photos and PDFs (KV); created automatically."
+      },
+      "AI": {
+        "description": "الذكاء الاصطناعي المجاني بتاع Cloudflare لفهم الصوت والكلام. Cloudflare Workers AI, used free for voice transcription and understanding."
+      }
+    }
+  }
+}

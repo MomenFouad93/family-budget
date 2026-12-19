@@ -1,0 +1,1641 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="بيتنا">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#FBF6EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17120F" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest"><!--BAYT_MANIFEST-->
+<link rel="apple-touch-icon" href="/icon-180.png"><!--BAYT_TOUCH_ICON-->
+<link rel="icon" type="image/png" href="/icon-192.png"><!--BAYT_FAVICON-->
+<title>بيتنا</title>
+<style>
+:root{--bg:#FBF6EF;--card:#FFFFFF;--ink:#2B2118;--mute:#7A6A5C;--line:#EADFD2;--soft:#F5E8DB;--pri:#C8553D;--pri-ink:#FFFFFF;--ok:#3F8A55;--warn:#C9812A;--bad:#C0392B;--blue:#3D7CC9;--pink:#D35D8C;--purple:#8A63C7;--teal:#23968A;--gold:#C49A1C;--gray:#9A8B7E;
+--shadow:0 1px 2px rgba(60,40,20,.06),0 6px 18px rgba(60,40,20,.07);--r:18px;--tabh:62px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#17120F;--card:#241D18;--ink:#F3E9DF;--mute:#B5A595;--line:#3A2F27;--soft:#33271F;--pri:#E2765C;--ok:#62B47A;--warn:#E3A04A;--bad:#EF6B5B;--blue:#6EA4E8;--pink:#EC86AE;--purple:#AE8CE8;--teal:#4CC2B4;--gold:#E2BD4A;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Arabic","SF Pro Text","Geeza Pro","Segoe UI","Noto Sans Arabic",Tahoma,system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;line-height:1.45}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
+body.locked{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+input,select,textarea{font-size:17px}
+h1,h2,h3{margin:0;font-weight:800}
+.demo-bar{position:sticky;top:0;z-index:30;background:#FFF0C2;color:#5A4300;display:flex;align-items:center;gap:8px;padding:calc(6px + var(--st)) 14px 6px;font-size:14px;font-weight:700}
+@media (prefers-color-scheme:dark){.demo-bar{background:#4A3A10;color:#FFE7A3}}
+.demo-bar button{margin-inline-start:auto;border:1px solid currentColor;background:transparent;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;min-height:34px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:calc(10px + var(--st)) 16px 8px;display:flex;align-items:center;gap:10px}
+body.demo header.top{top:calc(46px + var(--st));padding-top:10px}
+header.top h1{font-size:24px;letter-spacing:0}
+header.top .sub{font-size:13px;color:var(--mute);font-weight:600}
+.net{margin-inline-start:auto;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.net.off{background:#FCE3DE;color:var(--bad)}
+main{max-width:640px;margin:0 auto;padding:4px 14px calc(var(--tabh) + var(--sb) + 112px)}
+nav.tabs{position:fixed;z-index:25;bottom:0;left:0;right:0;height:calc(var(--tabh) + var(--sb));padding-bottom:var(--sb);display:flex;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(60,40,20,.06)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;background:none;color:var(--mute);font-size:12px;font-weight:700;min-height:56px;padding:0}
+.tab .ti{font-size:22px;line-height:1.1;filter:grayscale(1);opacity:.75}
+.tab.on{color:var(--pri)}.tab.on .ti{filter:none;opacity:1}
+.fab-mic{position:fixed;z-index:26;bottom:calc(var(--tabh) + var(--sb) + 12px);left:50%;transform:translateX(-50%);width:70px;height:70px;border-radius:50%;border:4px solid var(--bg);background:var(--pri);color:#fff;font-size:30px;box-shadow:0 8px 22px rgba(200,85,61,.4);display:flex;align-items:center;justify-content:center}
+.fab-mic:active{transform:translateX(-50%) scale(.94)}
+.fab-add{position:fixed;z-index:26;bottom:calc(var(--tabh) + var(--sb) + 18px);left:max(16px,calc(50% - 300px));width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--pri);font-size:32px;font-weight:300;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;line-height:1}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 14px;margin:12px 0}
+.card h3{font-size:17px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.card h3 .more{margin-inline-start:auto;font-size:13px;color:var(--pri);font-weight:700;background:none;border:0;padding:6px 4px;min-height:36px}
+.hello{padding:6px 2px 0}
+.hello .big{font-size:26px;font-weight:800}
+.hello .small{color:var(--mute);font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;min-width:0}
+.stat .l{font-size:13px;color:var(--mute);font-weight:700}
+.stat .v{font-size:21px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .d{font-size:12.5px;font-weight:700}
+.up{color:var(--bad)}.down{color:var(--ok)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);min-height:56px;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:start}
+.row:last-child{border-bottom:0}
+.row .ic{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:20px}
+.row .tx{flex:1;min-width:0}
+.row .t{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .m{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.row .amt{font-weight:800;font-size:15px;white-space:nowrap}
+.row.done .t{text-decoration:line-through;color:var(--mute);font-weight:600}
+.row.overdue .m .dt{color:var(--bad);font-weight:800}
+.chk{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:2.5px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;padding:0}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.tag{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.tag.urgent{background:#FBDDD7;color:#A42D1E}.tag.important{background:#FCEBD0;color:#8A5A10}
+@media (prefers-color-scheme:dark){.tag.urgent{background:#5A231B;color:#FFB9AC}.tag.important{background:#4D3A14;color:#FFD99A}}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;margin:10px 0;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1;border:0;background:none;border-radius:11px;padding:9px 6px;font-weight:800;font-size:14.5px;color:var(--mute);min-height:42px;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;flex-wrap:nowrap}
+.chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;white-space:nowrap;min-height:42px;display:inline-flex;align-items:center;gap:5px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.empty{text-align:center;color:var(--mute);padding:22px 10px;font-size:15px}
+.empty .e{font-size:40px;display:block;margin-bottom:6px}
+.empty .ex{display:inline-block;margin-top:8px;background:var(--soft);border-radius:12px;padding:8px 12px;color:var(--ink);font-weight:600;font-size:14px}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-weight:800;font-size:16px;min-height:50px;background:var(--soft);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.pri{background:var(--pri);color:#fff}
+.btn.bad{background:#FBDDD7;color:#A42D1E}
+@media (prefers-color-scheme:dark){.btn.bad{background:#5A231B;color:#FFB9AC}}
+.btn.block{width:100%}
+.btn.sm{min-height:40px;padding:8px 12px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.5}
+.link{background:none;border:0;color:var(--pri);font-weight:800;padding:8px 4px;min-height:40px;font-size:15px}
+.bars .b{margin:9px 0}
+.bars .bl{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.bars .bl span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .bt{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:4px}
+.bars .bf{height:100%;border-radius:99px;background:var(--pri)}
+.prog{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 2px}
+.prog>div{height:100%;background:var(--ok);border-radius:99px}
+.monthpick{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}
+.monthpick b{font-size:18px}
+.monthpick button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:800}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .wd{font-size:12px;color:var(--mute);font-weight:800;padding:4px 0}
+.cal button{border:0;background:var(--card);border-radius:12px;min-height:50px;padding:4px 0 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;font-weight:700;font-size:15px}
+.cal button.out{opacity:.35}
+.cal button.today{outline:2px solid var(--pri);outline-offset:-2px}
+.cal button.sel{background:var(--pri);color:#fff}
+.dots{display:flex;gap:2px;justify-content:center;min-height:7px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--gray)}
+.d-birthday{background:var(--pink)}.d-vaccine{background:var(--blue)}.d-med{background:var(--purple)}.d-bill{background:var(--gold)}.d-task{background:var(--ok)}.d-invest{background:var(--teal)}.d-debt{background:var(--warn)}.d-event{background:var(--gray)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mute);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.fcard{background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;border:0;padding:0;text-align:start;display:flex;flex-direction:column}
+.fcard .th{height:110px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden}
+.fcard .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.fcard .fn{padding:8px 10px;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcard .fm{padding:0 10px 8px;font-size:12px;color:var(--mute)}
+.setrow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:12px 2px;min-height:56px;border-bottom:1px solid var(--line);text-align:start;font-size:16px;font-weight:700}
+.setrow:last-child{border-bottom:0}
+.setrow .si{font-size:22px;width:30px;text-align:center}
+.setrow .sv{margin-inline-start:auto;color:var(--mute);font-weight:600;font-size:14px}
+.setrow .sv::after{content:" ←";font-weight:800}
+/* sheets */
+.sheet-wrap{position:fixed;inset:0;z-index:60;background:rgba(25,15,8,.45);display:flex;align-items:flex-end;justify-content:center;animation:fade .18s ease}
+.sheet{background:var(--bg);width:100%;max-width:640px;border-radius:24px 24px 0 0;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;animation:up .22s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.sheet-h{display:flex;align-items:center;gap:8px;padding:12px 14px 6px;flex:0 0 auto}
+.sheet-h h2{font-size:20px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-h .x{width:42px;height:42px;border-radius:50%;border:0;background:var(--soft);font-size:18px;font-weight:800;flex:0 0 42px}
+.sheet-b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 14px 14px;flex:1 1 auto;overscroll-behavior:contain}
+.sheet-f{flex:0 0 auto;padding:10px 14px calc(10px + var(--sb));display:flex;gap:10px;border-top:1px solid var(--line);background:var(--bg)}
+.sheet-f .btn{flex:1}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.fld{margin:12px 0}
+.fld>label,.fld>.lb{display:block;font-size:14px;font-weight:800;color:var(--mute);margin-bottom:6px}
+.in{min-width:0;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:11px 13px;min-height:50px;font-size:17px;outline:none;-webkit-appearance:none;appearance:none}
+.in:focus{border-color:var(--pri)}
+textarea.in{min-height:84px;resize:vertical}
+input[type=date].in,input[type=time].in{display:block;-webkit-appearance:none;text-align:start}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:16px 22px,22px 22px;background-size:6px 6px;background-repeat:no-repeat;padding-left:36px}
+.in2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.in3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.in2>*,.in3>*,.rate-grid>*,.draft .g>*{min-width:0}
+.toggle{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 13px;min-height:54px;font-weight:700;width:100%;text-align:start}
+.toggle .sw{margin-inline-start:auto;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:0 0 50px;transition:background .15s}
+.toggle .sw::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:right .15s}
+.toggle.on .sw{background:var(--ok)}.toggle.on .sw::after{right:23px}
+.toggle small{display:block;color:var(--mute);font-weight:600;font-size:12.5px}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kinds button{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:16px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:14.5px;padding:8px 4px}
+.kinds button span{font-size:28px}
+.hint{font-size:13.5px;color:var(--mute);margin:4px 0}
+.note-box{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:14.5px;margin:10px 0}
+/* voice */
+.recbig{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 6px}
+.recbtn{width:112px;height:112px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:46px;box-shadow:0 10px 26px rgba(200,85,61,.35);display:flex;align-items:center;justify-content:center}
+.recbtn.on{background:#D62F2F;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(214,47,47,.5)}70%{box-shadow:0 0 0 22px rgba(214,47,47,0)}100%{box-shadow:0 0 0 0 rgba(214,47,47,0)}}
+.secs{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--soft);border-top-color:var(--pri);animation:rot .8s linear infinite;margin:18px auto}
+@keyframes rot{to{transform:rotate(360deg)}}
+.draft{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:10px 12px;margin:10px 0;position:relative}
+.draft .dh{display:flex;align-items:center;gap:8px}
+.draft .dh select{flex:0 0 auto;width:auto;min-height:44px;padding:6px 30px 6px 10px;background-position:12px 19px,18px 19px}
+.draft .rm{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-weight:800}
+.draft .in{min-height:44px;padding:8px 11px}
+.draft .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.transcript{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:15px;margin:6px 0}
+/* toast */
+#toast{position:fixed;z-index:90;pointer-events:none;left:50%;top:calc(12px + var(--st));transform:translateX(-50%);background:#2B2118;color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center;display:none}
+#toast.show{display:block;animation:fade .15s}
+/* skeleton */
+.sk{border-radius:var(--r);background:linear-gradient(90deg,var(--soft),var(--card),var(--soft));background-size:200% 100%;animation:sh 1.2s infinite;height:90px;margin:12px 0}
+@keyframes sh{to{background-position:-200% 0}}
+/* onboarding */
+.onb{max-width:460px;margin:0 auto;padding:calc(40px + var(--st)) 22px 40px;text-align:center}
+.onb .logo{font-size:72px}
+.onb h1{font-size:30px;margin:8px 0 4px}
+.onb p{color:var(--mute);font-size:16px}
+.onb .in{text-align:center;font-size:20px;margin:16px 0 12px}
+.big-num{font-size:28px;font-weight:800}
+.mt0{margin-top:0}.mut{color:var(--mute)}.bad-t{color:var(--bad)}.ok-t{color:var(--ok)}
+.sec-t{font-size:15px;font-weight:800;color:var(--mute);margin:18px 4px 4px}
+.code{font-family:ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:plaintext;word-break:break-all;background:var(--soft);padding:10px;border-radius:12px;font-size:14px;user-select:all;-webkit-user-select:all}
+.rate-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}
+.rate-grid .in{min-height:46px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.fold{width:100%;text-align:start;border:0;background:none;color:var(--mute);font-weight:800;padding:12px 2px;font-size:15px;min-height:46px}
+.quick{display:flex;gap:8px;margin:6px 0 2px}
+.quick .in{flex:1}
+.quick .btn{flex:0 0 auto;min-width:56px}
+.fview img{max-width:100%;border-radius:14px;display:block;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileIn" accept="image/*,application/pdf" hidden>
+<input type="file" id="importIn" accept="application/json,.json" hidden>
+<!--BAYT_DEMO_INJECT-->
+<script>
+'use strict';
+const VERSION = '2026.12.19-1';
+const DEMO = !!window.BAYT_DEMO;
+const NS = DEMO ? 'baytdemo_' : 'bayt_';
+const HTTP = /^https?:$/.test(location.protocol);
+
+/* ---------- tiny helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
+const AR_DIG = '٠١٢٣٤٥٦٧٨٩', FA_DIG = '۰۱۲۳۴۵۶۷۸۹';
+const normDigits = s => String(s == null ? '' : s).replace(/[٠-٩]/g, d => AR_DIG.indexOf(d)).replace(/[۰-۹]/g, d => FA_DIG.indexOf(d)).replace(/٫/g, '.').replace(/٬/g, ',');
+const num = v => { if (v === '' || v == null) return null; const n = parseFloat(normDigits(v).replace(/,/g, '')); return isFinite(n) ? n : null; };
+const fmtN = n => (n == null || !isFinite(n)) ? '' : Math.round(n * 100) / 100 === Math.round(n) ? Math.round(n).toLocaleString('en-US') : (Math.round(n * 100) / 100).toLocaleString('en-US');
+const CUR = {EGP: 'ج.م', USD: '$', EUR: '€', SAR: 'ر.س', g: 'جم دهب'};
+const fmtMoney = (n, c = 'EGP') => n == null ? '' : `${fmtN(n)} ${CUR[c] || c || 'ج.م'}`;
+
+/* dates: always build from LOCAL components */
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const pd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const today = () => ymd(new Date());
+const addDays = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return ymd(d); };
+const addMonths = (s, n) => { const d = pd(s); const day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); d.setDate(Math.min(day, last)); return ymd(d); };
+const diffDays = (a, b) => Math.round((pd(b) - pd(a)) / 864e5);
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const WDAYS = ['الحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+const fmtDate = s => { const d = pd(s); if (!d) return ''; return `${WDAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : ''}`; };
+const fmtShort = s => { const d = pd(s); return d ? `${d.getDate()} ${MONTHS[d.getMonth()]}` : ''; };
+const relDay = s => {
+  if (!s) return ''; const n = diffDays(today(), s);
+  if (n === 0) return 'النهارده'; if (n === 1) return 'بكرة'; if (n === 2) return 'بعد بكرة'; if (n === -1) return 'امبارح';
+  if (n > 2 && n <= 10) return `بعد ${n} أيام`; if (n < -1 && n >= -10) return `من ${-n} أيام`;
+  return fmtShort(s) + (pd(s).getFullYear() !== new Date().getFullYear() ? ' ' + pd(s).getFullYear() : '');
+};
+const monthKey = s => (s || '').slice(0, 7);
+const monthLabel = k => { const [y, m] = k.split('-'); return `${MONTHS[+m - 1]} ${y}`; };
+const fmtTime = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); const ap = h < 12 ? 'ص' : 'م'; const hh = h % 12 || 12; return `${hh}:${pad(m)} ${ap}`; };
+
+/* ---------- constants ---------- */
+const KINDS = {
+  shop: {ic: '🛒', n: 'مشتريات'}, task: {ic: '✅', n: 'مهمة'}, expense: {ic: '💸', n: 'مصروف'}, income: {ic: '💰', n: 'دخل'},
+  debt: {ic: '🤝', n: 'دين / سلفة'}, saving: {ic: '🐷', n: 'حوشة'}, invest: {ic: '📈', n: 'استثمار'}, event: {ic: '🎉', n: 'مناسبة / ميعاد'},
+  vaccine: {ic: '💉', n: 'تطعيم'}, med: {ic: '💊', n: 'دوا'}, note: {ic: '📝', n: 'ملحوظة'}, file: {ic: '📎', n: 'ملف'}
+};
+const KIND_ORDER = ['shop','task','expense','event','debt','vaccine','med','saving','invest','income','note','file'];
+const EVT = {birthday: ['🎂', 'عيد ميلاد'], anniversary: ['💍', 'ذكرى'], appointment: ['🩺', 'ميعاد'], bill: ['🧾', 'فاتورة'], other: ['📌', 'تاني']};
+const INV = {gold: ['🪙', 'دهب'], usd: ['💵', 'دولار'], certificate: ['🏦', 'شهادة'], savings: ['🏧', 'حساب توفير'], stocks: ['📊', 'أسهم'], other: ['💼', 'تاني']};
+const REPEAT = {none: 'مرة واحدة', daily: 'كل يوم', weekly: 'كل أسبوع', monthly: 'كل شهر', yearly: 'كل سنة'};
+const PRIO = {normal: 'عادي', important: 'مهم', urgent: 'مستعجل'};
+const MONEY_OF = {home: 'البيت', personal: 'شخصي', outside: 'برّه البيت'};
+const REMIND_OPTS = [[0, 'ساعتها'], [60, 'قبلها بساعة'], [1440, 'قبلها بيوم'], [4320, 'قبلها ب٣ أيام'], [10080, 'قبلها بأسبوع'], [20160, 'قبلها بأسبوعين']];
+const DEF = {
+  people: [{id: 'home', name: 'البيت', emoji: '🏠'}, {id: 'momen', name: 'مؤمن', emoji: '👨'}, {id: 'taqa', name: 'تقى', emoji: '👩'}, {id: 'leen', name: 'لين', emoji: '👧'}, {id: 'tia', name: 'تيا', emoji: '👶'}],
+  cats: [{id: 'food', name: 'أكل وبقالة', emoji: '🛒'}, {id: 'bills', name: 'فواتير', emoji: '🧾'}, {id: 'kids', name: 'الولاد', emoji: '🧸'}, {id: 'health', name: 'صحة ودوا', emoji: '💊'}, {id: 'car', name: 'عربية وبنزين', emoji: '⛽'}, {id: 'school', name: 'مدارس وحضانة', emoji: '🎒'}, {id: 'clothes', name: 'لبس', emoji: '👗'}, {id: 'outing', name: 'خروجات', emoji: '🍽️'}, {id: 'gifts', name: 'هدايا', emoji: '🎁'}, {id: 'home', name: 'البيت وصيانة', emoji: '🛠️'}, {id: 'salary', name: 'مرتب', emoji: '💼'}, {id: 'other', name: 'تاني', emoji: '📦'}],
+  methods: [{id: 'cash', name: 'كاش'}, {id: 'visa', name: 'فيزا'}, {id: 'instapay', name: 'إنستاباي'}],
+  rates: {usd: 54, eur: 58.7, sar: 14.4, gold24: 6777, gold21: 5930, gold18: 5083} // NBE/market prices, Dec 2026 (editable)
+};
+
+/* ---------- state ---------- */
+const S = {
+  token: null, me: null, users: [], settings: {}, items: new Map(), outbox: new Map(), pendingSettings: {},
+  since: 0, tab: 'home', listSeg: 'shop', listWho: 'all', moneySeg: 'exp', moreSeg: 'files', month: today().slice(0, 7), cal: today().slice(0, 7), calDay: today(),
+  syncing: false, loaded: false, everSynced: false, online: navigator.onLine, screen: 'app', showDone: false
+};
+
+/* ---------- storage: IndexedDB → localStorage → memory ---------- */
+const KV = (() => {
+  const mem = new Map(); let dbp = null;
+  const ls = { get: k => { try { const v = localStorage.getItem(NS + k); return v == null ? undefined : JSON.parse(v); } catch (e) { return mem.get(k); } },
+    set: (k, v) => { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) { mem.set(k, v); } },
+    del: k => { try { localStorage.removeItem(NS + k); } catch (e) {} mem.delete(k); } };
+  function idb() {
+    if (dbp) return dbp;
+    dbp = new Promise((res) => {
+      try {
+        if (!window.indexedDB) return res(null);
+        const r = indexedDB.open(NS + 'db', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('kv');
+        r.onsuccess = () => res(r.result); r.onerror = () => res(null); r.onblocked = () => res(null);
+        setTimeout(() => res(null), 2500);
+      } catch (e) { res(null); }
+    });
+    return dbp;
+  }
+  async function get(k) {
+    const db = await idb();
+    if (db) { try { return await new Promise((res, rej) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); } catch (e) {} }
+    return ls.get(k);
+  }
+  async function set(k, v) {
+    const db = await idb();
+    if (db) { try { await new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); return; } catch (e) {} }
+    ls.set(k, v);
+  }
+  async function del(k) { const db = await idb(); if (db) { try { db.transaction('kv', 'readwrite').objectStore('kv').delete(k); } catch (e) {} } ls.del(k); }
+  async function clear() { const db = await idb(); if (db) { try { await new Promise(res => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').clear(); t.oncomplete = res; t.onerror = res; t.onabort = res; }); } catch (e) {} } try { Object.keys(localStorage).filter(k => k.startsWith(NS)).forEach(k => localStorage.removeItem(k)); } catch (e) {} mem.clear(); }
+  return {get, set, del, clear};
+})();
+const tokenGet = () => { try { return localStorage.getItem(NS + 'token'); } catch (e) { return S._tok || null; } };
+const tokenSet = t => { S.token = t; S._tok = t; try { t ? localStorage.setItem(NS + 'token', t) : localStorage.removeItem(NS + 'token'); } catch (e) {} KV.set('token', t || null); };
+
+let persistT = null;
+function persist() {
+  clearTimeout(persistT); if (S.dead) return;
+  persistT = setTimeout(() => {
+    KV.set('items', Array.from(S.items.values()));
+    KV.set('outbox', Array.from(S.outbox.values()));
+    KV.set('meta', {since: S.since, me: S.me, users: S.users, settings: S.settings, pendingSettings: S.pendingSettings});
+  }, 250);
+}
+async function loadLocal() {
+  const [items, outbox, meta, tok] = await Promise.all([KV.get('items'), KV.get('outbox'), KV.get('meta'), KV.get('token')]);
+  (items || []).forEach(it => S.items.set(it.id, normItem(it)));
+  (outbox || []).forEach(it => S.outbox.set(it.id, normItem(it)));
+  if (meta) { S.since = meta.since || 0; S.me = meta.me || null; S.users = meta.users || []; S.settings = meta.settings || {}; S.pendingSettings = meta.pendingSettings || {}; }
+  if (!S.token && tok) S.token = tok;
+  S.loaded = true;
+}
+
+/* ---------- item normalisation ---------- */
+const parseJ = (v, d) => { if (v == null || v === '') return d; if (typeof v === 'object') return v; try { const x = JSON.parse(v); return x == null ? d : x; } catch (e) { return d; } };
+function normItem(it) {
+  const o = Object.assign({}, it);
+  o.data = parseJ(o.data, {}); if (typeof o.data !== 'object' || Array.isArray(o.data)) o.data = {};
+  o.remind = parseJ(o.remind, []); if (!Array.isArray(o.remind)) o.remind = [];
+  o.remind = o.remind.map(Number).filter(n => isFinite(n));
+  o.private = o.private ? 1 : 0; o.deleted = o.deleted ? 1 : 0;
+  if (o.amount != null && o.amount !== '') o.amount = Number(o.amount); else o.amount = null;
+  if (o.qty != null && o.qty !== '') o.qty = Number(o.qty); else o.qty = null;
+  o.status = o.status || 'open'; o.priority = o.priority || 'normal'; o.repeat = o.repeat || 'none';
+  o.kind = KINDS[o.kind] ? o.kind : 'note';
+  return o;
+}
+const myId = () => S.me && S.me.user && S.me.user.id;
+const visible = it => !it.deleted && (!it.private || !it.created_by || it.created_by === myId());
+const all = (pred = () => true) => Array.from(S.items.values()).filter(it => visible(it) && pred(it));
+
+/* ---------- settings (tolerant of shapes) ---------- */
+function normList(v, def) {
+  v = parseJ(v, null);
+  if (!v) return def;
+  if (Array.isArray(v)) return v.map(x => typeof x === 'string' ? {id: x, name: x} : {id: String(x.id || x.key || x.name), name: x.name || x.label || x.id, emoji: x.emoji || x.icon || ''}).filter(x => x.id);
+  if (typeof v === 'object') return Object.keys(v).map(k => typeof v[k] === 'string' ? {id: k, name: v[k]} : {id: k, name: v[k].name || k, emoji: v[k].emoji || ''});
+  return def;
+}
+const people = () => normList(S.settings.people, DEF.people);
+const cats = () => normList(S.settings.cats, DEF.cats);
+const methods = () => normList(S.settings.methods, DEF.methods);
+const rates = () => { const r = Object.assign({}, DEF.rates); const sr = parseJ(S.settings.rates, {}) || {}; for (const k of Object.keys(sr)) { const n = +sr[k]; if (isFinite(n) && n > 0) r[k] = n; } return r; };
+const person = id => people().find(p => p.id === id) || (id ? {id, name: (S.users.find(u => u.id === id) || {}).name || id, emoji: ''} : null);
+const pName = id => { const p = person(id); return p ? `${p.emoji ? p.emoji + ' ' : ''}${p.name}` : ''; };
+const catOf = id => cats().find(c => c.id === id || c.name === id) || (id ? {id, name: id, emoji: '📦'} : {id: '', name: 'من غير تصنيف', emoji: '📦'});
+const methodOf = id => methods().find(m => m.id === id || m.name === id) || (id ? {id, name: id} : {id: '', name: 'مش محدد'});
+const kids = () => people().filter(p => ['leen', 'tia'].includes(p.id) || /👧|👶|👦|🧒/.test(p.emoji || ''));
+
+/* ---------- network seam ---------- */
+async function api(method, path, body, opts = {}) {
+  if (DEMO) return Fake.handle(method, path, body, opts);
+  const headers = Object.assign({}, opts.headers || {});
+  if (S.token) headers.Authorization = 'Bearer ' + S.token;
+  let b = body;
+  if (body != null && !(body instanceof Blob) && !(body instanceof FormData) && typeof body !== 'string') { headers['Content-Type'] = 'application/json'; b = JSON.stringify(body); }
+  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), opts.timeout || 30000);
+  let r;
+  try { r = await fetch(path, {method, headers, body: b, cache: 'no-store', signal: ctl.signal}); }
+  catch (e) { const er = new Error('offline'); er.status = 0; throw er; }
+  finally { clearTimeout(to); }
+  const ct = r.headers.get('content-type') || '';
+  let data; try { data = ct.includes('json') ? await r.json() : await r.text(); } catch (e) { data = null; }
+  if (!r.ok) { const er = new Error((data && data.error) || ('HTTP ' + r.status)); er.status = r.status; er.data = data; throw er; }
+  return data;
+}
+function fileUrl(it) {
+  const k = it && it.data && it.data.key; if (!k) return '';
+  if (DEMO) return Fake.fileData(k);
+  return '/api/files/' + String(k).split('/').map(encodeURIComponent).join('/') + (S.me && S.me.ftok ? '?f=' + encodeURIComponent(S.me.ftok) : '?t=' + encodeURIComponent(S.token || ''));
+}
+
+/* ---------- sync ---------- */
+let syncAgain = false;
+async function sync(reason) {
+  if (!S.token || S.dead) return;
+  if (S.syncing) { syncAgain = true; return; }
+  S.syncing = true; renderNet();
+  try {
+    await flushSettings();
+    await flushOutbox();
+    const r = await api('GET', '/api/sync?since=' + encodeURIComponent(S.since || 0));
+    let changed = mergeRemote((r && r.items) || []);
+    if (r && r.settings && applySettings(r.settings)) changed = true;
+    if (r && r.now) S.since = r.now;
+    if (!S.me || reason === 'boot') { try { const me = await api('GET', '/api/me'); applyMe(me); changed = true; } catch (e) { if (e.status === 401) throw e; } }
+    S.online = true; S.everSynced = true; persist();
+    if (changed || reason === 'boot') renderSoft();
+  } catch (e) {
+    if (e.status === 401) { return unlinked(); }
+    S.online = false;
+  } finally {
+    S.syncing = false; renderNet();
+    if (syncAgain) { syncAgain = false; setTimeout(() => sync('again'), 60); }
+  }
+}
+async function flushOutbox() {
+  let guard = 0;
+  while (S.outbox.size && guard++ < 200) {
+    const batch = Array.from(S.outbox.values()).slice(0, 100);
+    const res = await api('POST', '/api/items', {items: batch.map(wireItem)});
+    batch.forEach(it => { const cur = S.outbox.get(it.id); if (cur && cur.updated_at === it.updated_at) S.outbox.delete(it.id); });
+    // server kept a newer copy (our write lost last-write-wins) → adopt it, unless edited again meanwhile
+    if (res && Array.isArray(res.current)) res.current.forEach(raw => { if (raw && raw.id && !S.outbox.has(raw.id)) S.items.set(raw.id, normItem(raw)); });
+    if (res && Array.isArray(res.current) && res.current.length) renderSoft();
+    const rej = (res && Array.isArray(res.rejected)) ? res.rejected.filter(Boolean) : [];
+    if (rej.length) { S.rejected = (S.rejected || 0) + rej.length; toast(`⚠️ ${rej.length} حاجة السيرفر رفضها (بيانات ناقصة)`, 3500); }
+    persist();
+  }
+}
+async function flushSettings() {
+  for (const k of Object.keys(S.pendingSettings)) {
+    await api('POST', '/api/settings', {key: k, value: S.pendingSettings[k]});
+    delete S.pendingSettings[k]; persist();
+  }
+}
+function wireItem(it) { const o = Object.assign({}, it); return o; }
+function mergeRemote(items) {
+  let n = 0;
+  for (const raw of items) {
+    if (!raw || !raw.id) continue;
+    if (S.outbox.has(raw.id)) continue; // local pending edit wins until flushed
+    const it = normItem(raw); const loc = S.items.get(it.id);
+    if (!loc || (it.updated_at || 0) >= (loc.updated_at || 0)) { if (loc && sameItem(loc, it)) { S.items.set(it.id, it); continue; } S.items.set(it.id, it); n++; }
+  }
+  return n > 0;
+}
+const CMP_KEYS = ['kind','title','for_whom','amount','currency','qty','unit','date','time','repeat','remind','status','priority','category','method','paid_by','money_of','notes','data','private','deleted'];
+const sameItem = (a, b) => CMP_KEYS.every(k => JSON.stringify(a[k] == null ? '' : a[k]) === JSON.stringify(b[k] == null ? '' : b[k]));
+function applySettings(st) {
+  st = parseJ(st, {}) || {}; let ch = false;
+  for (const k of Object.keys(st)) { if (k in S.pendingSettings) continue; const v = parseJ(st[k], st[k]); if (JSON.stringify(v) !== JSON.stringify(S.settings[k])) { S.settings[k] = v; ch = true; } }
+  return ch;
+}
+function applyMe(me) {
+  if (!me) return;
+  S.me = {user: me.user || null, ftok: me.ftok || ''};
+  S.users = me.users || [];
+  if (me.settings) applySettings(me.settings);
+  persist();
+}
+function saveSetting(key, value) {
+  S.settings[key] = value; if (key !== 'groq_key') S.pendingSettings[key] = value; persist(); render();
+  if (key === 'groq_key') return api('POST', '/api/settings', {key, value});
+  return sync('settings');
+}
+
+/* ---------- mutations (optimistic) ---------- */
+function upsert(it, opts = {}) {
+  it = normItem(it);
+  const prev = S.items.get(it.id);
+  it.updated_at = Math.max(Date.now(), ((prev && prev.updated_at) || 0) + 1);
+  if (!it.created_at) it.created_at = Date.now();
+  if (!it.created_by) it.created_by = myId() || null;
+  S.items.set(it.id, it); S.outbox.set(it.id, it);
+  persist();
+  if (!opts.silent) render();
+  clearTimeout(upsert._t); upsert._t = setTimeout(() => sync('save'), opts.delay == null ? 300 : opts.delay);
+  return it;
+}
+function newItem(kind, extra = {}) {
+  return Object.assign({id: uuid(), kind, title: '', for_whom: kind === 'shop' ? 'home' : '', amount: null, currency: 'EGP', qty: null, unit: '', date: '', time: '', repeat: 'none', remind: [], status: 'open', priority: 'normal', category: '', method: '', paid_by: '', money_of: 'home', notes: '', data: {}, private: 0, deleted: 0}, extra);
+}
+function removeItem(id) { const it = S.items.get(id); if (!it) return; upsert(Object.assign({}, it, {deleted: 1})); toast('اتمسح 🗑️'); }
+function toggleDone(id) {
+  const it = S.items.get(id); if (!it) return;
+  const done = it.status !== 'done';
+  upsert(Object.assign({}, it, {status: done ? 'done' : 'open', data: Object.assign({}, it.data, done ? {done_at: today()} : {})}));
+  if (navigator.vibrate) try { navigator.vibrate(10); } catch (e) {}
+}
+
+/* ---------- occurrences (calendar engine) ---------- */
+function calType(it) {
+  if (it.kind === 'event') return (it.data.type === 'birthday' || it.data.type === 'anniversary') ? 'birthday' : it.data.type === 'bill' ? 'bill' : 'event';
+  if (it.kind === 'task' || it.kind === 'shop') return 'task';
+  return it.kind; // vaccine, med, invest, debt
+}
+function occurrences(it, from, to) {
+  const out = [];
+  if (it.kind === 'invest') { const m = it.data.maturity; if (m && m >= from && m <= to) out.push(m); return out; }
+  if (!['task', 'event', 'vaccine', 'med', 'debt', 'shop'].includes(it.kind)) return out;
+  if (it.kind === 'debt' && (it.status === 'done' || remaining(it) <= 0)) return out;
+  const base = it.date; if (!base) return out;
+  let rep = it.repeat || 'none'; if (it.kind === 'med') rep = 'daily';
+  if (rep !== 'none' && it.kind !== 'event' && it.kind !== 'med' && it.status === 'done') return out;
+  if (rep === 'none') { if (base >= from && base <= to) out.push(base); return out; }
+  if (rep === 'yearly') {
+    const b = pd(base); const fy = pd(from).getFullYear(), ty = pd(to).getFullYear();
+    for (let y = fy; y <= ty; y++) {
+      const last = new Date(y, b.getMonth() + 1, 0).getDate();
+      const s = ymd(new Date(y, b.getMonth(), Math.min(b.getDate(), last)));
+      if (s >= from && s <= to && s >= base) out.push(s);
+    }
+    return out;
+  }
+  if (rep === 'monthly') { let s = base, g = 0; while (s < from && g++ < 1200) s = addMonths(base, g); let k = g; while (s <= to && k < 1300) { if (s >= from) out.push(s); s = addMonths(base, ++k); } return out; }
+  const step = rep === 'weekly' ? 7 : 1;
+  let s = base;
+  if (s < from) { const gap = diffDays(s, from); s = addDays(s, Math.ceil(gap / step) * step); }
+  const until = it.kind === 'med' && it.data.until ? it.data.until : to;
+  let g = 0;
+  while (s <= to && s <= until && g++ < 800) { out.push(s); s = addDays(s, step); }
+  return out;
+}
+function nextOcc(it, from = today()) { const o = occurrences(it, from, addDays(from, 800)); return o[0] || null; }
+function ageOn(it, d) { const y = +it.data.year || 0; /* only a known birth/wedding year gives an age (imported dates may be just the next occurrence) */ if (!y || !d) return null; const a = pd(d).getFullYear() - y; return a > 0 && a < 130 ? a : null; }
+function agenda(from, to, filter) {
+  const out = [];
+  for (const it of all()) {
+    if (filter && !filter(it)) continue;
+    for (const d of occurrences(it, from, to)) out.push({d, it});
+  }
+  out.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : (a.it.time || '99') < (b.it.time || '99') ? -1 : 1);
+  return out;
+}
+const remaining = it => Math.max(0, (it.amount || 0) - (+it.data.paid || 0));
+function toEGP(amount, cur) { const r = rates(); amount = +amount || 0; switch (cur) { case 'USD': return amount * r.usd; case 'EUR': return amount * r.eur; case 'SAR': return amount * r.sar; case 'g': return amount * r.gold21; default: return amount; } }
+function investValue(it) {
+  const r = rates(), d = it.data || {};
+  if (d.type === 'gold' && +d.grams) return +d.grams * (r['gold' + (d.karat || 21)] || r.gold21);
+  if (d.type === 'usd' && it.currency !== 'EGP') return toEGP(it.amount, it.currency || 'USD');
+  return toEGP(it.amount, it.currency);
+}
+function investCost(it) { const d = it.data || {}; if (d.type === 'usd' && +d.rate) return (+it.amount || 0) * +d.rate; if (d.type === 'gold' && +d.rate && +d.grams) return +d.grams * +d.rate; return toEGP(it.amount, it.currency); }
+
+/* ---------- ui primitives ---------- */
+function toast(msg, ms = 2200) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms); }
+const sheets = [];
+function openSheet({title, body, foot = '', onMount, cls = '', onClose}) {
+  const w = document.createElement('div'); w.className = 'sheet-wrap';
+  w.innerHTML = `<div class="sheet ${cls}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="sheet-h"><h2>${title}</h2><button class="x" data-act="closeSheet" aria-label="اقفل">✕</button></div><div class="sheet-b">${body}</div>${foot ? `<div class="sheet-f">${foot}</div>` : ''}</div>`;
+  w.addEventListener('click', e => { if (e.target === w) closeSheet(); });
+  document.body.appendChild(w); document.body.classList.add('locked');
+  const s = {el: w, onClose}; sheets.push(s);
+  if (onMount) onMount(w, s);
+  return s;
+}
+function closeSheet() { const s = sheets.pop(); if (!s) return; if (s.onClose) try { s.onClose(); } catch (e) {} s.el.remove(); if (!sheets.length) { document.body.classList.remove('locked'); if (S.renderPending) { S.renderPending = false; render(); } } }
+function closeAllSheets() { while (sheets.length) closeSheet(); }
+const topSheet = () => sheets.length ? sheets[sheets.length - 1].el : null;
+function setSheetBody(html) { const t = topSheet(); if (t) $('.sheet-b', t).innerHTML = html; }
+function confirmSheet(msg, okLabel = 'أيوه', danger = true) {
+  return new Promise(res => {
+    let done = false;
+    openSheet({title: 'متأكد؟', body: `<p style="font-size:17px">${msg}</p>`, foot: `<button class="btn" data-act="closeSheet">لأ</button><button class="btn ${danger ? 'bad' : 'pri'}" id="cfOk">${okLabel}</button>`,
+      onMount: w => { $('#cfOk', w).onclick = () => { done = true; closeSheet(); res(true); }; }, onClose: () => { if (!done) setTimeout(() => res(false)); }});
+  });
+}
+function download(name, mime, content) {
+  const blob = content instanceof Blob ? content : new Blob([content], {type: mime});
+  if (isIOS() && navigator.canShare && window.File) {
+    try { const f = new File([blob], name, {type: mime.split(';')[0]}); if (navigator.canShare({files: [f]})) { navigator.share({files: [f], title: name}).catch(e => { if (e && e.name !== 'AbortError') anchorDownload(name, blob); }); return; } } catch (e) {}
+  }
+  anchorDownload(name, blob);
+}
+function anchorDownload(name, blob) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); toast('اتنسخ ✔️'); return; } catch (e) {}
+  const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast('اتنسخ ✔️'); } catch (e) { toast('انسخه بإيدك'); } ta.remove();
+}
+
+/* ---------- rows ---------- */
+function itemIcon(it) {
+  if (it.kind === 'event') return (EVT[it.data.type] || EVT.other)[0];
+  if (it.kind === 'invest') return (INV[it.data.type] || INV.other)[0];
+  if (it.kind === 'expense' && it.category) return catOf(it.category).emoji || KINDS.expense.ic;
+  if (it.kind === 'debt') return it.data.dir === 'owed_to_us' ? '🫴' : '🤝';
+  return KINDS[it.kind].ic;
+}
+function itemTitle(it) { return it.title || KINDS[it.kind].n; }
+function rowHTML(it, o = {}) {
+  const d = o.d || it.date; const isOver = d && d < today() && it.status !== 'done' && ['task', 'vaccine', 'debt', 'shop'].includes(it.kind);
+  const checkable = ['shop', 'task', 'vaccine'].includes(it.kind);
+  const meta = [];
+  if (it.for_whom && it.for_whom !== 'home' || (it.for_whom === 'home' && o.showHome)) meta.push(`<span class="tag">${esc(pName(it.for_whom))}</span>`);
+  if (it.priority === 'urgent') meta.push('<span class="tag urgent">🔥 مستعجل</span>'); else if (it.priority === 'important') meta.push('<span class="tag important">⭐ مهم</span>');
+  if (it.kind === 'shop' && (it.qty || it.unit)) meta.push(`<span>${esc(fmtN(it.qty) || '')} ${esc(it.unit || '')}</span>`);
+  if (d && !o.noDate) meta.push(`<span class="dt">${isOver ? '⚠️ ' : ''}${esc(relDay(d))}${it.time ? ' ' + fmtTime(it.time) : ''}</span>`);
+  if (o.extra) meta.push(o.extra);
+  if (it.kind === 'expense' && it.method) meta.push(`<span>${esc(methodOf(it.method).name)}</span>`);
+  if (it.private) meta.push('<span title="خاص بيا">🔒</span>');
+  let amt = '';
+  if (it.kind === 'invest') amt = fmtMoney(investValue(it));
+  else if (it.kind === 'debt') amt = fmtMoney(remaining(it), it.currency);
+  else if (it.kind === 'saving') amt = fmtMoney(+it.data.saved || 0, it.currency);
+  else if (it.amount != null && it.kind !== 'shop') amt = fmtMoney(it.amount, it.currency);
+  const cls = ['row', it.status === 'done' && checkable ? 'done' : '', isOver ? 'overdue' : ''].join(' ');
+  return `<div class="${cls}">
+    ${checkable && !o.noCheck ? `<button class="chk ${it.status === 'done' ? 'on' : ''}" data-act="toggle" data-id="${it.id}" aria-label="${it.status === 'done' ? 'رجّعها' : 'خلصت'}">${it.status === 'done' ? '✓' : ''}</button>` : `<div class="ic">${esc(itemIcon(it))}</div>`}
+    <button class="tx" data-act="edit" data-id="${it.id}" style="border:0;background:none;padding:0;text-align:start;min-height:44px">
+      <div class="t">${o.prefix || ''}${esc(itemTitle(it))}</div>
+      <div class="m">${meta.join('')}</div>
+    </button>
+    ${amt ? `<div class="amt ${it.kind === 'income' || (it.kind === 'debt' && it.data.dir === 'owed_to_us') ? 'ok-t' : ''}">${esc(amt)}</div>` : ''}
+  </div>`;
+}
+const emptyHTML = (e, msg, ex) => `<div class="empty"><span class="e">${e}</span>${msg}${ex ? `<br><span class="ex">🎙️ قول مثلاً: «${ex}»</span>` : ''}</div>`;
+
+/* ---------- shell ---------- */
+const TABS = [['home', '🏡', 'الرئيسية'], ['lists', '📋', 'القوائم'], ['money', '💰', 'الفلوس'], ['cal', '📅', 'المواعيد'], ['more', '☰', 'المزيد']];
+function shell() {
+  const app = $('#app');
+  document.body.classList.toggle('demo', DEMO);
+  app.innerHTML = `${DEMO ? `<div class="demo-bar">🧪 نسخة تجريبية — جرّب براحتك<button data-act="demoReset">ابدأ من جديد</button></div>` : ''}
+  <header class="top"><div><h1 id="hTitle">بيتنا</h1><div class="sub" id="hSub"></div></div><span class="net" id="net"></span></header>
+  <main id="main"></main>
+  <button class="fab-add" data-act="add" aria-label="ضيف">+</button>
+  <button class="fab-mic" data-act="voice" aria-label="سجّل بصوتك">🎙️</button>
+  <nav class="tabs">${TABS.map(([k, i, n]) => `<button class="tab" data-act="tab" data-tab="${k}"><span class="ti">${i}</span>${n}</button>`).join('')}</nav>`;
+}
+function renderNet() {
+  const n = $('#net'); if (!n) return;
+  const pend = S.outbox.size;
+  if (!S.online) { n.className = 'net off'; n.textContent = pend ? `📴 أوفلاين · ${pend} مستني` : '📴 أوفلاين'; }
+  else if (S.syncing) { n.className = 'net'; n.textContent = '🔄 بيحدّث'; }
+  else if (pend) { n.className = 'net'; n.textContent = `⏳ ${pend} مستني`; }
+  else { n.className = 'net'; n.textContent = '✓ متزامن'; }
+}
+function render() {
+  if (S.screen !== 'app') return;
+  if (!$('#main')) shell();
+  $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab));
+  const t = TABS.find(x => x[0] === S.tab);
+  $('#hTitle').textContent = S.tab === 'home' ? 'بيتنا' : t[2];
+  $('#hSub').textContent = S.tab === 'home' ? fmtDate(today()) : '';
+  const main = $('#main');
+  if (!S.everSynced && !S.items.size) { main.innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk" style="height:140px"></div>'; renderNet(); return; }
+  const ae = document.activeElement; const keep = ae && main.contains(ae) ? ae.closest('[data-keep]') : null;
+  main.innerHTML = VIEWS[S.tab]();
+  if (keep) { const nk = main.querySelector(`[data-keep="${keep.dataset.keep}"]`); if (nk) nk.replaceWith(keep); }
+  renderNet();
+}
+// background (sync) renders: never yank a field the user is typing in
+function renderSoft() {
+  const ae = document.activeElement; const main = $('#main');
+  if (main && ae && main.contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && !ae.closest('[data-keep]')) { S.renderPending = true; return; }
+  if (sheets.length) { S.renderPending = true; return; }
+  render();
+}
+document.addEventListener('focusout', () => setTimeout(() => { if (S.renderPending && !sheets.length) { const ae = document.activeElement; if (!(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && $('#main') && $('#main').contains(ae))) { S.renderPending = false; render(); } } }, 0));
+
+/* ---------- views ---------- */
+const VIEWS = {};
+VIEWS.home = () => {
+  const t = today(), h = new Date().getHours();
+  const name = (S.me && S.me.user && S.me.user.name) || '';
+  const greet = h < 12 ? 'صباح الخير' : h < 18 ? 'نهارك سعيد' : 'مساء الخير';
+  const open = all(it => it.status !== 'done');
+  const urgent = open.filter(it => it.priority === 'urgent' && ['task', 'shop', 'debt', 'event', 'vaccine', 'note'].includes(it.kind));
+  const todayList = agenda(t, t, it => it.kind !== 'med');
+  const overdue = all(it => it.status !== 'done' && it.date && it.date < t && ['task', 'vaccine'].includes(it.kind) && it.repeat === 'none' && it.priority !== 'urgent');
+  const week = agenda(addDays(t, 1), addDays(t, 7), it => it.kind !== 'med');
+  const shop = all(it => it.kind === 'shop' && it.status !== 'done').sort(byPrio);
+  const mk = monthKey(t), lmk = monthKey(addMonths(t + '', -1));
+  const spent = sum(all(it => it.kind === 'expense' && monthKey(it.date) === mk), it => toEGP(it.amount, it.currency));
+  const dayN = new Date().getDate();
+  const lastSame = sum(all(it => it.kind === 'expense' && monthKey(it.date) === lmk && +it.date.slice(8) <= dayN), it => toEGP(it.amount, it.currency));
+  const lastFull = sum(all(it => it.kind === 'expense' && monthKey(it.date) === lmk), it => toEGP(it.amount, it.currency));
+  const owe = sum(all(it => it.kind === 'debt' && it.data.dir !== 'owed_to_us' && it.status !== 'done'), it => toEGP(remaining(it), it.currency));
+  const owed = sum(all(it => it.kind === 'debt' && it.data.dir === 'owed_to_us' && it.status !== 'done'), it => toEGP(remaining(it), it.currency));
+  const bdays = agenda(t, addDays(t, 120), it => it.kind === 'event' && (it.data.type === 'birthday' || it.data.type === 'anniversary')).slice(0, 3);
+  const diff = lastSame ? Math.round((spent - lastSame) / lastSame * 100) : null;
+  let h1 = `<div class="hello"><div class="big">${greet}${name ? ' يا ' + esc(name) : ''} 👋</div><div class="small">${todayList.length ? `عندك ${todayList.length} حاجة النهارده` : overdue.length ? 'مفيش مواعيد النهارده' : 'النهارده فاضي، استمتع ☕'}${overdue.length ? ` · ${overdue.length} متأخر` : ''}${urgent.length ? ` · ${urgent.length} مستعجل` : ''}</div></div>`;
+  if (!all().length) h1 += `<div class="card">${emptyHTML('🏡', 'لسه مفيش حاجة. دوس على المايك وقول اللي في دماغك، وأنا أرتبه.', 'اشتري لبن وعيش، ودفعت 350 بنزين')}</div>`;
+  if (urgent.length) h1 += `<div class="card"><h3>🔥 مستعجل</h3>${urgent.slice(0, 5).map(it => rowHTML(it)).join('')}</div>`;
+  h1 += `<div class="card"><h3>☀️ النهارده${overdue.length ? ' والمتأخر' : ''}</h3>${todayList.length || overdue.length ? overdue.slice(0, 4).map(it => rowHTML(it)).join('') + todayList.map(x => rowHTML(x.it, {d: x.d, extra: ageTag(x)})).join('') : emptyHTML('🌿', 'مفيش مواعيد النهارده')}</div>`;
+  h1 += `<div class="grid2"><button class="stat" data-act="tab" data-tab="money" style="border:0;text-align:start"><div class="l">💸 مصروف ${MONTHS[new Date().getMonth()]}</div><div class="v">${fmtMoney(spent)}</div>${diff != null ? `<div class="d ${diff > 0 ? 'up' : 'down'}">${diff > 0 ? '▲' : '▼'} ${Math.abs(diff)}% عن نفس الوقت الشهر اللي فات</div>` : `<div class="d mut">الشهر اللي فات: ${fmtMoney(lastFull)}</div>`}</button>
+    <button class="stat" data-act="goMoney" data-seg="debts" style="border:0;text-align:start"><div class="l">🤝 علينا / لينا</div><div class="v"><span class="bad-t">${fmtN(owe)}</span> · <span class="ok-t">${fmtN(owed)}</span></div><div class="d mut">بالجنيه</div></button></div>`;
+  h1 += `<div class="card"><h3>📆 الأسبوع ده<button class="more" data-act="tab" data-tab="cal">الكل</button></h3>${week.length ? week.slice(0, 6).map(x => rowHTML(x.it, {d: x.d, extra: ageTag(x)})).join('') : emptyHTML('🗓️', 'الأسبوع فاضي')}</div>`;
+  h1 += `<div class="card"><h3>🛒 قايمة المشتريات<button class="more" data-act="goLists" data-seg="shop">${shop.length ? `كلها (${shop.length})` : 'افتح'}</button></h3>${shop.length ? shop.slice(0, 6).map(it => rowHTML(it)).join('') : emptyHTML('🧺', 'القايمة فاضية', 'اشتري لبن وعيش وبيض')}</div>`;
+  if (bdays.length) h1 += `<div class="card"><h3>🎂 أعياد الميلاد الجاية</h3>${bdays.map(x => rowHTML(x.it, {d: x.d, extra: ageTag(x)})).join('')}</div>`;
+  return h1;
+};
+function ageTag(x) { if (x.it.kind === 'event' && x.it.data.type === 'birthday') { const a = ageOn(x.it, x.d); return a ? `<span class="tag">🎈 ${a} ${a === 1 ? 'سنة' : a === 2 ? 'سنتين' : a <= 10 ? 'سنين' : 'سنة'}</span>` : ''; } if (x.it.kind === 'event' && x.it.data.type === 'anniversary') { const a = ageOn(x.it, x.d); return a ? `<span class="tag">💞 ${a} سنة</span>` : ''; } return ''; }
+const sum = (arr, f) => arr.reduce((s, x) => s + (f(x) || 0), 0);
+const byPrio = (a, b) => ({urgent: 0, important: 1, normal: 2}[a.priority] - {urgent: 0, important: 1, normal: 2}[b.priority]) || (a.date || '9').localeCompare(b.date || '9') || (b.created_at || 0) - (a.created_at || 0);
+
+function whoChips(cur, act = 'listWho', withAll = true) {
+  return `<div class="chips">${withAll ? `<button class="chip ${cur === 'all' ? 'on' : ''}" data-act="${act}" data-v="all">الكل</button>` : ''}${people().map(p => `<button class="chip ${cur === p.id ? 'on' : ''}" data-act="${act}" data-v="${esc(p.id)}">${esc((p.emoji ? p.emoji + ' ' : '') + p.name)}</button>`).join('')}</div>`;
+}
+function seg(cur, act, opts) { return `<div class="seg">${opts.map(([k, n]) => `<button class="${cur === k ? 'on' : ''}" data-act="${act}" data-v="${k}">${n}</button>`).join('')}</div>`; }
+
+VIEWS.lists = () => {
+  const k = S.listSeg; const who = S.listWho;
+  const items = all(it => it.kind === k && (who === 'all' || it.for_whom === who));
+  const open = items.filter(it => it.status !== 'done').sort(byPrio);
+  const done = items.filter(it => it.status === 'done').sort((a, b) => (b.updated_at || 0) - (a.updated_at || 0));
+  let h = seg(k, 'listSeg', [['shop', '🛒 مشتريات'], ['task', '✅ مهام']]) + whoChips(who);
+  h += `<form class="quick" data-form="quick" data-keep="quick-${k}"><input class="in" name="q" placeholder="${k === 'shop' ? 'ضيف حاجة للقايمة… (مثلاً: لبن 2)' : 'ضيف مهمة… (مثلاً: ادفع النت)'}" enterkeyhint="done" autocomplete="off"><button class="btn pri" type="submit" aria-label="ضيف">＋</button></form>`;
+  h += `<div class="card">${open.length ? open.map(it => rowHTML(it, {showHome: who === 'all'})).join('') : emptyHTML(k === 'shop' ? '🧺' : '🎉', k === 'shop' ? 'مفيش حاجة ناقصة' : 'مفيش مهام مفتوحة', k === 'shop' ? 'اشتري رز وزيت وسكر' : 'جدّد رخصة العربية الخميس الجاي مستعجل')}</div>`;
+  if (done.length) {
+    h += `<button class="fold" data-act="showDone">${S.showDone ? '▾' : '◂'} اتعمل (${done.length})</button>`;
+    if (S.showDone) h += `<div class="card">${done.map(it => rowHTML(it)).join('')}<div style="padding-top:8px"><button class="btn sm bad" data-act="clearDone">🧹 مسح المنتهي</button></div></div>`;
+  }
+  return h;
+};
+
+VIEWS.money = () => {
+  const sg = S.moneySeg;
+  let h = seg(sg, 'moneySeg', [['exp', 'المصاريف'], ['debts', 'علينا ولينا'], ['save', 'الحوشات'], ['inv', 'الاستثمارات']]);
+  if (sg === 'exp') h += moneyExp();
+  if (sg === 'debts') h += moneyDebts();
+  if (sg === 'save') h += moneySave();
+  if (sg === 'inv') h += moneyInv();
+  return h;
+};
+function barsHTML(groups, total, color) {
+  const arr = Object.entries(groups).sort((a, b) => b[1] - a[1]);
+  if (!arr.length) return '<div class="mut" style="padding:6px 0">مفيش</div>';
+  const max = arr[0][1] || 1;
+  return `<div class="bars">${arr.map(([k, v]) => `<div class="b"><div class="bl"><span>${esc(k)}</span><span>${fmtN(v)} <span class="mut">(${total ? Math.round(v / total * 100) : 0}%)</span></span></div><div class="bt"><div class="bf" style="width:${Math.max(2, v / max * 100)}%;${color ? 'background:' + color : ''}"></div></div></div>`).join('')}</div>`;
+}
+function moneyExp() {
+  const mk = S.month;
+  const exp = all(it => it.kind === 'expense' && monthKey(it.date) === mk).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.created_at || 0) - (a.created_at || 0));
+  const inc = all(it => it.kind === 'income' && monthKey(it.date) === mk);
+  const tot = sum(exp, it => toEGP(it.amount, it.currency)), tin = sum(inc, it => toEGP(it.amount, it.currency));
+  const prevK = monthKey(addMonths(mk + '-01', -1)); const prev = sum(all(it => it.kind === 'expense' && monthKey(it.date) === prevK), it => toEGP(it.amount, it.currency));
+  const g = (f) => { const o = {}; exp.forEach(it => { const k = f(it); o[k] = (o[k] || 0) + toEGP(it.amount, it.currency); }); return o; };
+  const by = S.expBy || 'cat';
+  const groups = by === 'cat' ? g(it => { const c = catOf(it.category); return `${c.emoji || ''} ${c.name}`; }) : by === 'person' ? g(it => pName(it.paid_by) || 'مش محدد') : by === 'card' ? g(it => methodOf(it.method).name) : g(it => MONEY_OF[it.money_of] || 'مش محدد');
+  let h = `<div class="monthpick"><button data-act="month" data-d="-1" aria-label="الشهر اللي فات">→</button><b>${monthLabel(mk)}</b><button data-act="month" data-d="1" aria-label="الشهر الجاي">←</button></div>`;
+  h += `<div class="grid2"><div class="stat"><div class="l">💸 المصروف</div><div class="v">${fmtMoney(tot)}</div><div class="d ${prev && tot > prev ? 'up' : 'down'}">${prev ? `الشهر اللي قبله ${fmtN(prev)}` : '&nbsp;'}</div></div><div class="stat"><div class="l">💰 الدخل</div><div class="v ok-t">${fmtMoney(tin)}</div><div class="d mut">${tin ? `فاضل ${fmtN(tin - tot)}` : '&nbsp;'}</div></div></div>`;
+  h += `<div class="card"><h3>📊 الصرف راح فين</h3>${seg(by, 'expBy', [['cat', 'التصنيف'], ['person', 'مين دفع'], ['card', 'الكارت'], ['of', 'فلوس مين']])}${barsHTML(groups, tot)}</div>`;
+  h += `<div class="card"><h3>🧾 المصاريف (${exp.length})<button class="more" data-act="addKind" data-kind="expense">＋ مصروف</button></h3>${exp.length ? exp.map(it => rowHTML(it, {noCheck: true})).join('') : emptyHTML('💸', 'مفيش مصاريف الشهر ده', 'دفعت 450 سوبر ماركت بالفيزا')}</div>`;
+  if (inc.length) h += `<div class="card"><h3>💰 الدخل</h3>${inc.map(it => rowHTML(it)).join('')}</div>`;
+  return h;
+}
+function moneyDebts() {
+  const ds = all(it => it.kind === 'debt');
+  const we = ds.filter(it => it.data.dir !== 'owed_to_us'), us = ds.filter(it => it.data.dir === 'owed_to_us');
+  const card = (arr, title, color) => {
+    const tot = sum(arr.filter(it => it.status !== 'done'), it => toEGP(remaining(it), it.currency));
+    return `<div class="card"><h3>${title}<span class="more" style="color:${color}">${fmtMoney(tot)}</span></h3>${arr.length ? arr.sort((a, b) => (a.status === 'done') - (b.status === 'done') || (a.date || '9').localeCompare(b.date || '9')).map(it => {
+      const paid = +it.data.paid || 0, a = it.amount || 0, pct = a ? Math.min(100, paid / a * 100) : 0;
+      return `<div>${rowHTML(it, {extra: it.data.party ? `<span>👤 ${esc(it.data.party)}</span>` : ''})}<div class="prog" style="margin-top:-2px"><div style="width:${pct}%;background:${color}"></div></div><div class="hint">اتدفع ${fmtN(paid)} من ${fmtN(a)} · فاضل ${fmtN(remaining(it))}</div></div>`; }).join('') : emptyHTML('🤝', 'مفيش', title.includes('علينا') ? 'استلفت 2000 من أحمد هرجعهم أول الشهر' : 'سلفت خالد 1500')}</div>`;
+  };
+  return card(we, '🔴 علينا', 'var(--bad)') + card(us, '🟢 لينا', 'var(--ok)') + `<button class="btn block" data-act="addKind" data-kind="debt">＋ دين أو سلفة</button>`;
+}
+function moneySave() {
+  const sv = all(it => it.kind === 'saving');
+  const tot = sum(sv, it => toEGP(+it.data.saved || 0, it.currency)), tgt = sum(sv, it => toEGP(+it.data.target || 0, it.currency));
+  let h = `<div class="stat" style="margin:10px 0"><div class="l">🐷 محوّشين</div><div class="v">${fmtMoney(tot)}</div><div class="d mut">من ${fmtMoney(tgt)}</div></div>`;
+  h += `<div class="card">${sv.length ? sv.map(it => { const t = +it.data.target || 0, s = +it.data.saved || 0, p = t ? Math.min(100, s / t * 100) : 0; const left = it.date ? diffDays(today(), it.date) : null; const months = left > 0 ? Math.max(1, Math.round(left / 30)) : null;
+    return `<div style="padding:6px 0 10px;border-bottom:1px solid var(--line)">${rowHTML(it, {noDate: true})}<div class="prog"><div style="width:${p}%"></div></div><div class="hint">${Math.round(p)}% · فاضل ${fmtN(Math.max(0, t - s))}${months && t > s ? ` · محتاجين ${fmtN(Math.ceil((t - s) / months))} في الشهر لحد ${fmtShort(it.date)}` : ''}</div></div>`; }).join('') : emptyHTML('🐷', 'مفيش حوشات لسه', 'حوشت 2000 للمصيف')}</div>`;
+  return h + `<button class="btn block" data-act="addKind" data-kind="saving">＋ حوشة جديدة</button>`;
+}
+function moneyInv() {
+  const inv = all(it => it.kind === 'invest'); const r = rates();
+  const val = sum(inv, investValue), cost = sum(inv, investCost);
+  let h = `<div class="grid2" style="margin-top:10px"><div class="stat"><div class="l">📈 القيمة دلوقتي</div><div class="v">${fmtMoney(val)}</div><div class="d ${val >= cost ? 'down' : 'up'}">${cost ? `${val >= cost ? '▲' : '▼'} ${fmtN(Math.abs(val - cost))} (${Math.round((val - cost) / cost * 100)}%)` : '&nbsp;'}</div></div><div class="stat"><div class="l">🪙 الدهب كله</div><div class="v">${fmtN(sum(inv.filter(i => i.data.type === 'gold'), i => +i.data.grams || 0))} جم</div><div class="d mut">عيار ٢١: ${fmtN(r.gold21)}</div></div></div>`;
+  h += `<div class="card">${inv.length ? inv.map(it => { const d = it.data; const v = investValue(it), c = investCost(it);
+    const ex = []; if (d.type === 'gold') ex.push(`<span>${fmtN(+d.grams)} جم عيار ${esc(d.karat || 21)}</span>`); if (d.type === 'usd') ex.push(`<span>${fmtN(it.amount)} $</span>`); if (d.bank) ex.push(`<span>🏦 ${esc(d.bank)}</span>`); if (d.returnPct) ex.push(`<span>${fmtN(+d.returnPct)}% سنوي</span>`); if (d.maturity) ex.push(`<span class="${d.maturity < addDays(today(), 60) ? 'bad-t' : ''}">⏳ بتستحق ${esc(relDay(d.maturity))}</span>`);
+    if (c && Math.abs(v - c) > 1) ex.push(`<span class="${v >= c ? 'ok-t' : 'bad-t'}">${v >= c ? '▲' : '▼'} ${fmtN(Math.abs(v - c))}</span>`);
+    return rowHTML(it, {noDate: true, extra: ex.join('')}); }).join('') : emptyHTML('📈', 'مفيش استثمارات', 'اشتريت 10 جرام دهب عيار 21')}</div>`;
+  h += `<div class="card"><h3>💱 الأسعار (بالجنيه)<span class="more mut" style="font-weight:600">عدّلها بنفسك</span></h3><form data-form="rates" data-keep="rates" class="rate-grid">${[['usd', 'الدولار $'], ['eur', 'اليورو €'], ['sar', 'الريال السعودي'], ['gold24', 'دهب عيار ٢٤ (الجرام)'], ['gold21', 'دهب عيار ٢١ (الجرام)'], ['gold18', 'دهب عيار ١٨ (الجرام)']].map(([k, n]) => `<label><span class="hint">${n}</span><input class="in ltr" name="${k}" inputmode="decimal" value="${esc(r[k])}"></label>`).join('')}<button class="btn pri block" style="grid-column:1/-1" type="submit">حفظ الأسعار</button></form></div>`;
+  return h + `<button class="btn block" data-act="addKind" data-kind="invest">＋ استثمار</button>`;
+}
+
+VIEWS.cal = () => {
+  const mk = S.cal; const first = pd(mk + '-01'); const t = today();
+  const startOff = (first.getDay() + 1) % 7; // week starts Saturday
+  const gridStart = addDays(mk + '-01', -startOff);
+  const gridEnd = addDays(gridStart, 41);
+  const ag = agenda(gridStart, gridEnd);
+  const byDay = {}; ag.forEach(x => { (byDay[x.d] = byDay[x.d] || []).push(x); });
+  let h = `<div class="monthpick"><button data-act="calMonth" data-d="-1" aria-label="الشهر اللي فات">→</button><b>${monthLabel(mk)}</b><button data-act="calMonth" data-d="1" aria-label="الشهر الجاي">←</button></div>`;
+  h += `<div class="card" style="padding:10px"><div class="cal">${['سبت', 'حد', 'اتنين', 'تلات', 'أربع', 'خميس', 'جمعة'].map(d => `<div class="wd">${d}</div>`).join('')}`;
+  for (let i = 0; i < 42; i++) {
+    const d = addDays(gridStart, i); const ev = byDay[d] || []; const types = [...new Set(ev.map(x => calType(x.it)).filter(c => c !== 'med' || ev.some(x => x.it.kind === 'med' && x.it.date === d)))].slice(0, 4);
+    h += `<button class="${monthKey(d) !== mk ? 'out' : ''} ${d === t ? 'today' : ''} ${d === S.calDay ? 'sel' : ''}" data-act="calDay" data-d="${d}" aria-label="${fmtDate(d)}${ev.length ? '، ' + ev.length + ' حاجات' : ''}">${pd(d).getDate()}<span class="dots">${types.map(c => `<i class="dot d-${c}"></i>`).join('')}</span></button>`;
+  }
+  h += `</div><div class="legend"><span><i class="dot d-birthday"></i>أعياد ميلاد</span><span><i class="dot d-vaccine"></i>تطعيمات</span><span><i class="dot d-med"></i>بداية دوا</span><span><i class="dot d-bill"></i>فواتير</span><span><i class="dot d-task"></i>مهام</span><span><i class="dot d-invest"></i>استحقاق</span><span><i class="dot d-debt"></i>ديون</span></div></div>`;
+  const dayList = (byDay[S.calDay] || agenda(S.calDay, S.calDay));
+  h += `<div class="card"><h3>📌 ${fmtDate(S.calDay)}<button class="more" data-act="addOnDay" data-d="${S.calDay}">＋ ضيف</button></h3>${dayList.length ? dayList.map(x => rowHTML(x.it, {d: x.d, noDate: true, extra: (x.it.time ? `<span>${fmtTime(x.it.time)}</span>` : '') + ageTag(x)})).join('') : '<div class="mut" style="padding:6px 0">مفيش حاجة اليوم ده</div>'}</div>`;
+  const up = agenda(t, addDays(t, 60), it => it.kind !== 'med');
+  h += `<div class="card"><h3>🔜 الجاي (٦٠ يوم)</h3>${up.length ? up.slice(0, 40).map(x => rowHTML(x.it, {d: x.d, extra: ageTag(x) + (x.it.kind === 'invest' ? '<span>⏳ استحقاق</span>' : '')})).join('') : emptyHTML('🗓️', 'مفيش مواعيد جاية', 'عيد ميلاد تيا يوم 5 يناير')}</div>`;
+  h += `<div class="sec-t">💉 التطعيمات</div>`;
+  const ks = kids(); const vac = all(it => it.kind === 'vaccine');
+  const groups = ks.map(k => [k, vac.filter(v => v.for_whom === k.id)]); const other = vac.filter(v => !ks.some(k => k.id === v.for_whom)); if (other.length) groups.push([{id: '', name: 'تانيين', emoji: '👤'}, other]);
+  h += groups.map(([k, arr]) => `<div class="card"><h3>${esc((k.emoji || '') + ' ' + k.name)}<button class="more" data-act="addKind" data-kind="vaccine" data-who="${esc(k.id)}">＋ تطعيمة</button></h3>${arr.length ? arr.sort((a, b) => (a.status === 'done') - (b.status === 'done') || (a.date || '').localeCompare(b.date || '')).map(it => rowHTML(it, {extra: it.data.dose ? `<span>${esc(it.data.dose)}</span>` : ''})).join('') : '<div class="mut" style="padding:6px 0">مفيش تطعيمات متسجلة</div>'}</div>`).join('');
+  const meds = all(it => it.kind === 'med' && (!it.data.until || it.data.until >= t));
+  h += `<div class="sec-t">💊 الأدوية</div><div class="card">${meds.length ? meds.map(it => rowHTML(it, {noDate: true, extra: `${it.data.dose ? `<span>${esc(it.data.dose)}</span>` : ''}<span>⏰ ${(Array.isArray(it.data.times) ? it.data.times : []).map(fmtTime).join(' · ')}</span>${it.data.until ? `<span>لحد ${fmtShort(it.data.until)}</span>` : ''}`})).join('') : emptyHTML('💊', 'مفيش أدوية شغالة', 'دوا الكحة لتيا 5 مل الساعة 8 الصبح و8 بالليل لمدة 5 أيام')}<button class="btn sm" style="margin-top:6px" data-act="addKind" data-kind="med">＋ دوا</button></div>`;
+  return h;
+};
+
+VIEWS.more = () => {
+  let h = seg(S.moreSeg, 'moreSeg', [['files', '📎 الملفات'], ['settings', '⚙️ الإعدادات']]);
+  return h + (S.moreSeg === 'files' ? moreFiles() : moreSettings());
+};
+function moreFiles() {
+  const fs = all(it => it.kind === 'file').sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+  let h = `<button class="btn pri block" data-act="upload">📷 ارفع صورة أو PDF</button><p class="hint">كروت التطعيم، الروشتات، الفواتير، الضمانات… كله في مكان واحد.</p>`;
+  h += fs.length ? `<div class="files">${fs.map(it => { const img = /^image\//.test(it.data.mime || ''); const u = img ? fileUrl(it) : '';
+    return `<button class="fcard" data-act="openFile" data-id="${it.id}"><div class="th">${img && u ? `<img src="${esc(u)}" alt="" loading="lazy">` : (img ? '🖼️' : '📄')}</div><div class="fn">${it.private ? '🔒 ' : ''}${esc(itemTitle(it))}</div><div class="fm">${esc(pName(it.for_whom) || '')} ${it.created_at ? '· ' + relDay(ymd(new Date(it.created_at))) : ''}</div></button>`; }).join('')}</div>` : emptyHTML('📎', 'مفيش ملفات لسه');
+  return h;
+}
+function moreSettings() {
+  const n = (S.me && S.me.user && S.me.user.name) || '';
+  const notif = ('Notification' in window) ? Notification.permission : 'unsupported';
+  const rowS = (act, ic, label, val = '') => `<button class="setrow" data-act="${act}"><span class="si">${ic}</span>${label}<span class="sv">${val}</span></button>`;
+  return `<div class="card"><h3>👋 أهلاً ${esc(n)}</h3><div class="hint">الموبايل ده متربط بـ «بيتنا». أي حاجة تتسجل هنا بتظهر عند الكل في البيت، إلا اللي معلّم عليها «خاص بيا 🔒».</div></div>
+  <div class="card">${rowS('setInvite', '💌', 'ضيف حد للبيت (تقى)', 'لينك')}${rowS('setNotif', '🔔', 'الإشعارات', notif === 'granted' ? 'شغالة' : notif === 'denied' ? 'مقفولة' : 'مش شغالة')}${rowS('setPeople', '👨‍👩‍👧‍👧', 'الأشخاص', people().length)}${rowS('setCats', '🏷️', 'التصنيفات', cats().length)}${rowS('setMethods', '💳', 'الكروت وطرق الدفع', methods().length)}${rowS('setRates', '💱', 'أسعار الدهب والعملات', fmtN(rates().gold21))}</div>
+  <div class="card">${rowS('setExport', '📤', 'تصدير (Excel / نسخة احتياطية)')}${rowS('setImport', '📥', 'استيراد من ملف JSON')}${rowS('setRecovery', '🔑', 'كود الاسترجاع')}${rowS('setGroq', '🧠', 'مفتاح Groq (اختياري)', S.settings.groq ? 'متسجل' : '')}${rowS('setPrivate', '🔒', 'يعني إيه «خاص بيا»؟')}${rowS('setAbout', 'ℹ️', 'عن التطبيق', 'v' + VERSION)}</div>`;
+}
+
+/* ---------- item form ---------- */
+const FORM = {
+  shop: ['title', 'qtyunit', 'for_whom', 'priority', 'date', 'notes'],
+  task: ['title', 'for_whom', 'datetime', 'priority', 'repeat', 'remind', 'notes'],
+  expense: ['amount', 'title', 'category', 'date', 'method', 'paid_by', 'money_of', 'for_whom', 'notes'],
+  income: ['amount', 'title', 'category', 'date', 'paid_by', 'method', 'notes'],
+  debt: ['dir', 'party', 'amount', 'paid', 'title', 'date', 'remind', 'for_whom', 'notes'],
+  saving: ['title', 'target', 'saved', 'date', 'for_whom', 'notes'],
+  invest: ['invtype', 'title', 'gold', 'amount', 'rate', 'date', 'maturity', 'bankret', 'remind', 'for_whom', 'notes'],
+  event: ['evtype', 'title', 'for_whom', 'datetime', 'year', 'repeat', 'remind', 'amount', 'notes'],
+  vaccine: ['title', 'for_whom', 'date', 'dose', 'card_date', 'vdone', 'remind', 'notes'],
+  med: ['title', 'for_whom', 'dose', 'times', 'date', 'until', 'remind', 'notes'],
+  note: ['title', 'for_whom', 'notes'],
+  file: ['title', 'for_whom', 'notes']
+};
+const DATE_LBL = {shop: 'محتاجينها امتى؟', task: 'امتى؟', expense: 'التاريخ', income: 'التاريخ', debt: 'ميعاد السداد', saving: 'عايزين نوصل امتى؟', invest: 'تاريخ الشرا', event: 'التاريخ', vaccine: 'ميعاد التطعيمة', med: 'من يوم', note: 'التاريخ', file: 'التاريخ'};
+const TITLE_PH = {shop: 'مثلاً: لبن', task: 'مثلاً: ادفع فاتورة النت', expense: 'مثلاً: سوبر ماركت', income: 'مثلاً: المرتب', debt: 'مثلاً: قسط التكييف', saving: 'مثلاً: المصيف', invest: 'مثلاً: دهب عيار ٢١', event: 'مثلاً: عيد ميلاد تيا', vaccine: 'مثلاً: الحصبة MMR', med: 'مثلاً: شراب الكحة', note: 'العنوان', file: 'اسم الملف'};
+const DEF_REMIND = {task: [1440, 0], event: [10080, 1440, 0], vaccine: [10080, 1440, 0], debt: [4320, 0], invest: [20160, 10080], med: [0]};
+const chipsPick = (name, cur, opts, multi = false) => `<div class="chips wrap" data-pick="${name}" data-multi="${multi ? 1 : 0}">${opts.map(([v, l]) => { const on = multi ? (cur || []).map(String).includes(String(v)) : String(cur) === String(v); return `<button type="button" class="chip ${on ? 'on' : ''}" data-act="pick" data-v="${esc(v)}">${l}</button>`; }).join('')}<input type="hidden" name="${name}" value="${esc(multi ? (cur || []).join(',') : (cur == null ? '' : cur))}"></div>`;
+const fld = (label, inner) => `<div class="fld"><div class="lb">${label}</div>${inner}</div>`;
+const inp = (name, val, attrs = '') => `<input class="in" name="${name}" value="${esc(val == null ? '' : val)}" ${attrs}>`;
+function fieldHTML(f, it) {
+  const d = it.data || {}; const k = it.kind;
+  const peopleOpts = (k === 'vaccine' && kids().length ? kids() : people()).map(p => [p.id, esc((p.emoji ? p.emoji + ' ' : '') + p.name)]);
+  switch (f) {
+    case 'title': return fld(k === 'expense' ? 'على إيه؟' : 'الاسم', inp('title', it.title, `placeholder="${TITLE_PH[k] || ''}" autocomplete="off" enterkeyhint="done"`));
+    case 'qtyunit': return `<div class="in3">${fld('الكمية', inp('qty', it.qty == null ? '' : it.qty, 'inputmode="decimal" placeholder="1"'))}${fld('الوحدة', inp('unit', it.unit, 'placeholder="كيلو / علبة / لتر" list="units"'))}</div><datalist id="units"><option>كيلو</option><option>نص كيلو</option><option>ربع كيلو</option><option>علبة</option><option>لتر</option><option>كيس</option><option>طبق</option><option>رغيف</option><option>كرتونة</option></datalist>`;
+    case 'for_whom': return fld(k === 'vaccine' ? 'لمين من الولاد؟' : 'لمين؟', chipsPick('for_whom', it.for_whom, [['', 'مش محدد'], ...peopleOpts]));
+    case 'paid_by': return fld(k === 'income' ? 'دخل مين؟' : 'مين دفع؟', chipsPick('paid_by', it.paid_by, [['', 'مش محدد'], ...people().filter(p => p.id !== 'home').map(p => [p.id, esc(p.name)])]));
+    case 'priority': return fld('الأهمية', chipsPick('priority', it.priority, [['normal', 'عادي'], ['important', '⭐ مهم'], ['urgent', '🔥 مستعجل']]));
+    case 'date': return fld(DATE_LBL[k] || 'التاريخ', `<input class="in" type="date" name="date" value="${esc(it.date)}">`);
+    case 'datetime': return `<div class="in2">${fld(DATE_LBL[k] || 'التاريخ', `<input class="in" type="date" name="date" value="${esc(it.date)}">`)}${fld('الساعة (اختياري)', `<input class="in" type="time" name="time" value="${esc(it.time)}">`)}</div>`;
+    case 'repeat': return fld('بيتكرر؟', chipsPick('repeat', it.repeat, Object.entries(REPEAT)));
+    case 'remind': return fld('فكّرني', chipsPick('remind', it.remind, REMIND_OPTS, true) + '<div class="hint">الإشعار بييجي الساعة ٩ الصبح لو مفيش ساعة.</div>');
+    case 'notes': return fld('ملاحظات', `<textarea class="in" name="notes" rows="2" placeholder="أي تفاصيل…">${esc(it.notes)}</textarea>`);
+    case 'amount': return `<div class="in3">${fld(k === 'debt' ? 'المبلغ كله' : k === 'invest' ? (d.type === 'usd' ? 'كام دولار؟' : 'دفعنا كام؟') : k === 'event' ? 'المبلغ (لو فاتورة)' : 'المبلغ', inp('amount', it.amount == null ? '' : it.amount, 'inputmode="decimal" placeholder="0"'))}${fld('العملة', `<select class="in" name="currency">${Object.keys(CUR).filter(c => c !== 'g').map(c => `<option value="${c}" ${it.currency === c ? 'selected' : ''}>${c === 'EGP' ? 'جنيه' : c === 'USD' ? 'دولار' : c === 'EUR' ? 'يورو' : 'ريال'}</option>`).join('')}</select>`)}</div>`;
+    case 'category': return fld('التصنيف', chipsPick('category', it.category, cats().filter(c => k === 'income' ? true : c.id !== 'salary').map(c => [c.id, esc((c.emoji ? c.emoji + ' ' : '') + c.name)])));
+    case 'method': return fld('دفعنا بإيه؟', chipsPick('method', it.method, [['', 'مش محدد'], ...methods().map(m => [m.id, esc(m.name)])]));
+    case 'money_of': return fld('فلوس مين؟', chipsPick('money_of', it.money_of, Object.entries(MONEY_OF)));
+    case 'dir': return fld('النوع', chipsPick('d_dir', d.dir || 'we_owe', [['we_owe', '🔻 علينا (احنا مديونين)'], ['owed_to_us', '🔺 لينا (حد مديون لنا)']]));
+    case 'party': return fld(d.dir === 'owed_to_us' ? 'مين اللي عليه؟' : 'لمين؟ (الشخص / المحل)', inp('d_party', d.party, 'placeholder="مثلاً: أحمد" autocomplete="off"'));
+    case 'paid': return fld('اتدفع منه كام لحد دلوقتي؟', inp('d_paid', d.paid == null ? '' : d.paid, 'inputmode="decimal" placeholder="0"'));
+    case 'target': return fld('الهدف كام؟', inp('d_target', d.target, 'inputmode="decimal" placeholder="30000"'));
+    case 'saved': return fld('حوّشنا كام لحد دلوقتي؟', inp('d_saved', d.saved, 'inputmode="decimal" placeholder="0"'));
+    case 'invtype': return fld('نوع الاستثمار', chipsPick('d_type', d.type || 'gold', Object.entries(INV).map(([v, [i, n]]) => [v, i + ' ' + n])));
+    case 'gold': return d.type === 'gold' ? `<div class="in2">${fld('كام جرام؟', inp('d_grams', d.grams, 'inputmode="decimal" placeholder="10"'))}${fld('العيار', `<select class="in" name="d_karat">${[24, 21, 18].map(x => `<option ${+(d.karat || 21) === x ? 'selected' : ''}>${x}</option>`).join('')}</select>`)}</div>` : '';
+    case 'rate': return (d.type === 'gold' || d.type === 'usd') ? fld(d.type === 'gold' ? 'سعر الجرام وقت الشرا' : 'سعر الدولار وقت الشرا', inp('d_rate', d.rate, 'inputmode="decimal"')) : '';
+    case 'maturity': return (d.type === 'certificate' || d.type === 'savings' || d.type === 'other') ? fld('بتستحق امتى؟', `<input class="in" type="date" name="d_maturity" value="${esc(d.maturity || '')}">`) : '';
+    case 'bankret': return (d.type === 'certificate' || d.type === 'savings') ? `<div class="in2">${fld('البنك', inp('d_bank', d.bank, 'placeholder="الأهلي"'))}${fld('العائد السنوي %', inp('d_returnPct', d.returnPct, 'inputmode="decimal"'))}</div>` : '';
+    case 'evtype': return fld('نوعه', chipsPick('d_type', d.type || 'other', Object.entries(EVT).map(([v, [i, n]]) => [v, i + ' ' + n])));
+    case 'year': return (d.type === 'birthday' || d.type === 'anniversary') ? fld(d.type === 'birthday' ? 'سنة الميلاد (عشان نعرف السن)' : 'سنة الجواز', inp('d_year', d.year, 'inputmode="numeric" placeholder="2020"')) : '';
+    case 'dose': return fld(k === 'med' ? 'الجرعة' : 'رقم الجرعة', inp('d_dose', d.dose, `placeholder="${k === 'med' ? '5 مل / حباية' : 'الجرعة التانية'}"`));
+    case 'card_date': return fld('اتاخدت يوم (من الكارت)', `<input class="in" type="date" name="d_card_date" value="${esc(d.card_date || '')}">`);
+    case 'vdone': return `<div class="fld"><button type="button" class="toggle ${it.status === 'done' ? 'on' : ''}" data-act="togglePick" data-name="status" data-on="done" data-off="open">💉 اتاخدت خلاص<span class="sw"></span></button><input type="hidden" name="status" value="${esc(it.status)}"></div>`;
+    case 'times': { const ts = (d.times && d.times.length ? d.times : ['08:00']).slice(0, 4); return fld('مواعيد الجرعات', `<div class="in2" id="timesBox">${ts.map(t => `<input class="in" type="time" name="d_times" value="${esc(t)}">`).join('')}</div><button type="button" class="link" data-act="addTime">＋ ميعاد كمان</button>`); }
+    case 'until': return fld('لحد امتى؟ (اختياري)', `<input class="in" type="date" name="d_until" value="${esc(d.until || '')}">`);
+  }
+  return '';
+}
+function formHTML(it, opts) {
+  const kindChips = opts.isNew ? `<div class="chips" style="margin:0 -2px">${KIND_ORDER.filter(k => k !== 'file').map(k => `<button type="button" class="chip ${it.kind === k ? 'on' : ''}" data-act="formKind" data-v="${k}">${KINDS[k].ic} ${KINDS[k].n}</button>`).join('')}</div>` : '';
+  const doneToggle = ['shop', 'task'].includes(it.kind) && !opts.isNew ? `<div class="fld"><button type="button" class="toggle ${it.status === 'done' ? 'on' : ''}" data-act="togglePick" data-name="status" data-on="done" data-off="open">✓ خلصت<span class="sw"></span></button><input type="hidden" name="status" value="${esc(it.status)}"></div>` : '';
+  const privacy = `<div class="fld"><button type="button" class="toggle ${it.private ? 'on' : ''}" data-act="togglePick" data-name="private" data-on="1" data-off="0">🔒 خاص بيا<small>محدش غيرك هيشوفها ولا هيجيله إشعار بيها</small><span class="sw"></span></button><input type="hidden" name="private" value="${it.private ? 1 : 0}"></div>`;
+  const extras = [];
+  if (!opts.isNew && !opts.draft) {
+    if (it.kind === 'file') extras.push(`<button type="button" class="btn block" data-act="openFile" data-id="${it.id}">📂 افتح الملف</button>`);
+    if (it.date || (it.data && it.data.maturity)) extras.push(`<button type="button" class="btn block" data-act="ics" data-id="${it.id}">📅 ضيفه لتقويم الآيفون</button>`);
+    if (it.kind === 'debt' && remaining(it) > 0) extras.push(`<button type="button" class="btn block" data-act="debtPay" data-id="${it.id}">💵 سجّل دفعة</button>`);
+    extras.push(`<button type="button" class="btn block bad" data-act="del" data-id="${it.id}">🗑️ امسح</button>`);
+  }
+  return `<form data-form="item" autocomplete="off">${kindChips}${FORM[it.kind].map(f => fieldHTML(f, it)).join('')}${doneToggle}${privacy}${extras.length ? `<div style="display:grid;gap:10px;margin-top:16px">${extras.join('')}</div>` : ''}</form>`;
+}
+let F = null; // current form context
+function openItemForm(it, opts = {}) {
+  F = {item: normItem(Object.assign({}, it)), isNew: !!opts.isNew, onSave: opts.onSave, draft: !!opts.draft};
+  if (F.isNew && !F.item.remind.length && DEF_REMIND[F.item.kind] && (F.item.kind !== 'task' || F.item.date)) F.item.remind = DEF_REMIND[F.item.kind].slice();
+  const title = F.isNew ? 'حاجة جديدة' : `${KINDS[F.item.kind].ic} ${KINDS[F.item.kind].n}`;
+  openSheet({title, body: formHTML(F.item, F), foot: `<button class="btn" data-act="closeSheet">إلغاء</button><button class="btn pri" data-act="saveForm">${opts.draft ? 'تمام' : 'حفظ'}</button>`,
+    onMount: w => { if (F.isNew) setTimeout(() => { const t = $('[name=title]', w), a = $('[name=amount]', w); const el = (F.item.kind === 'expense' && a) ? a : t; if (el && matchMedia('(pointer:fine)').matches) el.focus(); }, 250); }});
+}
+function rerenderForm() { const w = topSheet(); if (!w) return; const f = $('form[data-form=item]', w); readForm(f, F.item); const sc = $('.sheet-b', w).scrollTop; $('.sheet-b', w).innerHTML = formHTML(F.item, F); $('.sheet-b', w).scrollTop = sc; }
+function readForm(f, it) {
+  if (!f) return it;
+  const fd = new FormData(f); const d = Object.assign({}, it.data || {});
+  const g = n => fd.has(n) ? String(fd.get(n)).trim() : undefined;
+  ['title', 'unit', 'date', 'time', 'repeat', 'priority', 'category', 'method', 'paid_by', 'money_of', 'notes', 'currency', 'status', 'for_whom'].forEach(n => { const v = g(n); if (v !== undefined) it[n] = v; });
+  if (fd.has('amount')) it.amount = num(g('amount'));
+  if (fd.has('qty')) it.qty = num(g('qty'));
+  if (fd.has('remind')) it.remind = g('remind') ? g('remind').split(',').map(Number).filter(n => isFinite(n)) : [];
+  if (fd.has('private')) it.private = g('private') === '1' ? 1 : 0;
+  for (const [k, v] of fd.entries()) {
+    if (!k.startsWith('d_') || k === 'd_times') continue;
+    const key = k.slice(2); const sv = String(v).trim();
+    d[key] = ['paid', 'target', 'saved', 'grams', 'rate', 'returnPct', 'year', 'karat'].includes(key) ? num(sv) : sv;
+  }
+  if (fd.has('d_times')) d.times = fd.getAll('d_times').map(String).filter(Boolean).sort();
+  it.data = d;
+  if (it.kind === 'med') it.repeat = 'daily';
+  if (it.kind === 'event' && (d.type === 'birthday' || d.type === 'anniversary') && it.repeat === 'none' && !it._repeatTouched) it.repeat = 'yearly';
+  if (it.kind === 'event' && (d.type === 'birthday' || d.type === 'anniversary') && !d.year && it.date && +it.date.slice(0, 4) < new Date().getFullYear()) d.year = +it.date.slice(0, 4);
+  return it;
+}
+function saveForm() {
+  const w = topSheet(); const f = $('form[data-form=item]', w); const it = readForm(f, F.item);
+  if (it.kind === 'expense' && !it.title) it.title = catOf(it.category).name !== 'من غير تصنيف' ? catOf(it.category).name : '';
+  if (it.kind === 'debt' && !it.title && it.data.party) it.title = (it.data.dir === 'owed_to_us' ? 'سلفة لـ ' : 'دين لـ ') + it.data.party;
+  if (!it.title) { toast('اكتب اسم الحاجة الأول ✍️'); const t = $('[name=title]', w); if (t) t.focus(); return; }
+  if (['expense', 'income', 'debt'].includes(it.kind) && it.amount == null) { toast('اكتب المبلغ 💵'); const a = $('[name=amount]', w); if (a) a.focus(); return; }
+  if (['event', 'vaccine', 'med'].includes(it.kind) && !it.date) { if (it.kind === 'med') it.date = today(); else { toast('اختار التاريخ 📅'); return; } }
+  if ((it.kind === 'expense' || it.kind === 'income') && !it.date) it.date = today();
+  if (it.kind === 'debt' && it.amount && (+it.data.paid || 0) >= it.amount) it.status = 'done';
+  const cb = F.onSave; closeSheet();
+  if (cb) { cb(it); return; }
+  upsert(it); toast(F.isNew ? 'اتسجل ✔️' : 'اتعدل ✔️');
+}
+function openKindPicker(preset = {}) {
+  openSheet({title: 'تضيف إيه؟', body: `<div class="kinds">${KIND_ORDER.map(k => `<button data-act="pickKind" data-kind="${k}" ${preset.date ? `data-d="${preset.date}"` : ''}><span>${KINDS[k].ic}</span>${KINDS[k].n}</button>`).join('')}</div><p class="hint" style="margin-top:14px">💡 أسرع: دوس على المايك 🎙️ وقول كل حاجة مرة واحدة.</p>`});
+}
+function startNew(kind, extra = {}) {
+  if (kind === 'file') { closeAllSheets(); return pickFile(); }
+  const ex = Object.assign({}, extra);
+  if (kind === 'expense' || kind === 'income') { ex.date = ex.date || today(); ex.paid_by = ex.paid_by || myPersonId(); }
+  if (kind === 'invest') ex.data = Object.assign({type: 'gold', karat: 21}, ex.data || {});
+  if (kind === 'event') ex.data = Object.assign({type: 'birthday'}, ex.data || {}), ex.repeat = 'yearly';
+  if (kind === 'debt') ex.data = Object.assign({dir: 'we_owe', paid: 0}, ex.data || {});
+  if (kind === 'med') { ex.date = ex.date || today(); ex.repeat = 'daily'; ex.data = Object.assign({times: ['08:00', '20:00']}, ex.data || {}); }
+  if (kind === 'shop' && !ex.for_whom) ex.for_whom = S.listWho !== 'all' ? S.listWho : 'home';
+  if (kind === 'task' && !ex.for_whom && S.listWho !== 'all') ex.for_whom = S.listWho;
+  openItemForm(newItem(kind, ex), {isNew: true});
+}
+function myPersonId() { const n = (S.me && S.me.user && S.me.user.name) || ''; const p = people().find(p => p.name === n || p.id === myId()); return p ? p.id : ''; }
+
+/* ---------- voice / smart input ---------- */
+const V = {who: '', state: 'idle', drafts: [], text: '', busy: false};
+function voiceHTML() {
+  if (V.state === 'rec') return `<div class="recbig"><button class="recbtn on" data-act="recStop" aria-label="خلّصت">⏹</button><div class="secs" id="secs">0:00</div><div class="mut">بسمعك… قول كل اللي في دماغك</div><div style="display:flex;gap:10px;width:100%;margin-top:6px"><button class="btn" style="flex:1" data-act="recCancel">إلغاء</button><button class="btn pri" style="flex:2" data-act="recStop">✓ خلّصت</button></div></div>`;
+  if (V.state === 'busy') return `<div class="spin"></div><p class="empty" style="padding-top:0">بفهم الكلام… ⏳</p>`;
+  if (V.state === 'review') return reviewHTML();
+  return `<div class="lb hint" style="font-weight:800">لمين؟</div>${chipsPick('who', V.who, [['', 'مش مهم'], ...people().map(p => [p.id, esc((p.emoji ? p.emoji + ' ' : '') + p.name)])])}
+  <div class="recbig"><button class="recbtn" data-act="recStart" aria-label="ابدأ التسجيل">🎙️</button><div class="mut" style="font-weight:700">دوس واتكلم، ودوس تاني لما تخلّص</div></div>
+  <div class="fld"><div class="lb">أو اكتب ✍️</div><textarea class="in" id="vText" rows="3" placeholder="مثلاً: اشتري لبن وعيش، ودفعت 350 بنزين، وعيد ميلاد تيا يوم 31 ديسمبر">${esc(V.text)}</textarea></div>
+  <button class="btn pri block" data-act="parseText">✨ افهمها</button>`;
+}
+function reviewHTML() {
+  const ds = V.drafts;
+  return `${V.text ? `<div class="transcript">🗣️ ${esc(V.text)}</div>` : ''}${V.note ? `<div class="note-box">${esc(V.note)}</div>` : ''}
+  ${ds.length ? `<div class="hint">راجع وعدّل لو حاجة غلط، وبعدين «سجّل الكل».</div>` : `<div class="empty">🤔 مفهمتش حاجة أسجلها. جرّب تقولها تاني بشكل أوضح.</div>`}
+  ${ds.map((d, i) => `<div class="draft" data-i="${i}">
+    <div class="dh"><select class="in" data-df="kind" aria-label="النوع">${KIND_ORDER.filter(k => k !== 'file').map(k => `<option value="${k}" ${d.kind === k ? 'selected' : ''}>${KINDS[k].ic} ${KINDS[k].n}</option>`).join('')}</select><button class="link" data-act="draftMore" data-i="${i}">تفاصيل</button><button class="rm" data-act="draftRm" data-i="${i}" aria-label="شيلها">✕</button></div>
+    <input class="in" style="margin-top:8px" data-df="title" value="${esc(d.title)}" placeholder="الاسم">
+    <div class="g"><select class="in" data-df="for_whom" aria-label="لمين">${[['', 'لمين؟'], ...people().map(p => [p.id, (p.emoji ? p.emoji + ' ' : '') + p.name])].map(([v, n]) => `<option value="${esc(v)}" ${d.for_whom === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    <input class="in" data-df="amount" inputmode="decimal" placeholder="المبلغ" value="${d.amount == null ? '' : esc(d.amount)}">
+    <input class="in" type="date" data-df="date" value="${esc(d.date)}" aria-label="التاريخ">
+    <select class="in" data-df="priority" aria-label="الأهمية">${Object.entries(PRIO).map(([v, n]) => `<option value="${v}" ${d.priority === v ? 'selected' : ''}>${v === 'urgent' ? '🔥 ' : v === 'important' ? '⭐ ' : ''}${n}</option>`).join('')}</select></div>
+    <button type="button" class="toggle ${d.private ? 'on' : ''}" style="margin-top:8px;min-height:46px" data-act="draftPriv" data-i="${i}">🔒 خاص بيا<span class="sw"></span></button>
+  </div>`).join('')}`;
+}
+function voiceFoot() {
+  if (V.state === 'review') return `<button class="btn" data-act="voiceAgain">↩︎ تاني</button><button class="btn pri" data-act="saveDrafts" ${V.drafts.length ? '' : 'disabled'}>✓ سجّل الكل (${V.drafts.length})</button>`;
+  return '';
+}
+function openVoice() {
+  if (sheets.length) closeAllSheets();
+  Object.assign(V, {state: 'idle', drafts: [], text: '', note: ''});
+  openSheet({title: '🎙️ قول اللي في دماغك', body: voiceHTML(), cls: 'voice', onClose: () => { if (V.state === 'rec') recStop(true); V.state = 'idle'; }});
+}
+function renderVoice() {
+  const w = sheets.find(s => s.el.querySelector('.sheet.voice')); if (!w) return;
+  const sh = $('.sheet', w.el); $('.sheet-b', sh).innerHTML = voiceHTML();
+  let f = $('.sheet-f', sh); const fh = voiceFoot();
+  if (fh) { if (!f) { f = document.createElement('div'); f.className = 'sheet-f'; sh.appendChild(f); } f.innerHTML = fh; } else if (f) f.remove();
+}
+function syncDraftsFromDOM() {
+  const w = topSheet(); if (!w) return;
+  $$('.draft', w).forEach(c => { const d = V.drafts[+c.dataset.i]; if (!d) return; $$('[data-df]', c).forEach(el => { const k = el.dataset.df; d[k] = k === 'amount' ? num(el.value) : el.value; }); });
+}
+async function recStart() {
+  if (V.busy || V.state === 'rec') return; V.busy = true;
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) throw new Error('nomic');
+    const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    const mime = ['audio/mp4', 'audio/mp4;codecs=mp4a.40.2', 'audio/aac', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+    const rec = new MediaRecorder(stream, mime ? {mimeType: mime} : undefined);
+    V.chunks = []; V.cancel = false; V.mime = rec.mimeType || mime || 'audio/mp4';
+    rec.ondataavailable = e => { if (e.data && e.data.size) V.chunks.push(e.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop()); clearInterval(V.timer);
+      if (V.cancel) { V.state = 'idle'; renderVoice(); return; }
+      const blob = new Blob(V.chunks, {type: V.mime.split(';')[0]});
+      if (blob.size < 800 || Date.now() - V.t0 < 700) { toast('التسجيل قصير أوي، جرّب تاني'); V.state = 'idle'; renderVoice(); return; }
+      sendVoice(blob);
+    };
+    rec.start(1000); V.rec = rec; V.state = 'rec'; V.t0 = Date.now();
+    V.timer = setInterval(() => { const s = Math.floor((Date.now() - V.t0) / 1000); const el = $('#secs'); if (el) el.textContent = `${Math.floor(s / 60)}:${pad(s % 60)}`; if (s >= 120) recStop(false); }, 250);
+    renderVoice();
+  } catch (e) {
+    toast(e && e.name === 'NotAllowedError' ? 'المايك مقفول — اسمح بيه من الإعدادات، أو اكتب ✍️' : 'مش قادر أوصل للمايك — اكتب بدل كده ✍️', 3200);
+    V.state = 'idle'; renderVoice(); setTimeout(() => { const t = $('#vText'); if (t) t.focus(); }, 50);
+  } finally { V.busy = false; }
+}
+function recStop(cancel) { if (!V.rec || V.rec.state === 'inactive') return; V.cancel = !!cancel; try { V.rec.stop(); } catch (e) {} V.rec = null; if (!cancel) { V.state = 'busy'; renderVoice(); } }
+async function sendVoice(blob) {
+  V.state = 'busy'; renderVoice();
+  try {
+    const r = await api('POST', '/api/voice', blob, {headers: {'X-Who': V.who || '', 'Content-Type': blob.type || 'audio/mp4'}, timeout: 90000});
+    showDrafts(r, '');
+  } catch (e) {
+    if (e.status === 401) return unlinked();
+    toast(e.status === 0 ? 'محتاج نت عشان أفهم الصوت — اكتبها وأنا أفهمها ✍️' : 'حصلت مشكلة في فهم الصوت، جرّب تكتب', 3500);
+    V.state = 'idle'; renderVoice();
+  }
+}
+async function parseText() {
+  const t = ($('#vText') || {}).value || ''; V.text = t.trim();
+  if (!V.text) { toast('اكتب حاجة الأول ✍️'); return; }
+  V.state = 'busy'; renderVoice();
+  try { const r = await api('POST', '/api/parse', {text: V.text, who: V.who || ''}, {timeout: 60000}); showDrafts(r, ''); }
+  catch (e) { if (e.status === 401) return unlinked(); showDrafts({text: V.text, items: localParse(V.text, V.who)}, 'فهمتها من غير نت/ذكاء اصطناعي — راجعها كويس 👀'); }
+}
+function showDrafts(r, note) {
+  r = r || {}; V.text = r.text || V.text; V.note = note || r.note || '';
+  V.drafts = (r.items || []).slice(0, 15).map(d => { const it = normItem(newItem(d.kind || 'task', d)); it.id = uuid(); if (!it.for_whom && V.who) it.for_whom = V.who; if (it.kind === 'expense' && !it.date) it.date = today(); if (it.kind === 'expense' && !it.paid_by) it.paid_by = myPersonId(); if (it.kind === 'shop' && !it.for_whom) it.for_whom = 'home'; if (!it.remind.length && DEF_REMIND[it.kind] && it.date && it.kind !== 'task') it.remind = DEF_REMIND[it.kind].slice(); return it; });
+  V.state = 'review'; renderVoice();
+}
+function saveDrafts() {
+  syncDraftsFromDOM();
+  const ds = V.drafts.filter(d => (d.title || '').trim() || d.amount != null);
+  if (!ds.length) { toast('مفيش حاجة أسجلها'); return; }
+  ds.forEach(d => { d.title = (d.title || '').trim() || (d.kind === 'expense' ? catOf(d.category).name : KINDS[d.kind].n); upsert(d, {silent: true, delay: 600}); });
+  V.state = 'idle'; closeAllSheets(); render(); toast(`اتسجل ${ds.length} ✔️`);
+}
+
+/* ---------- .ics (iPhone calendar) ---------- */
+function cairoToUTC(dateStr, timeStr) {
+  const [y, m, d] = dateStr.split('-').map(Number); const [hh, mm] = (timeStr || '09:00').split(':').map(Number);
+  let guess = Date.UTC(y, m - 1, d, hh, mm);
+  for (let i = 0; i < 2; i++) {
+    let off = 2 * 60;
+    try {
+      const p = new Intl.DateTimeFormat('en-US', {timeZone: 'Africa/Cairo', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'}).formatToParts(new Date(guess));
+      const g = t => +p.find(x => x.type === t).value;
+      off = (Date.UTC(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute')) - guess) / 60000;
+    } catch (e) {}
+    guess = Date.UTC(y, m - 1, d, hh, mm) - off * 60000;
+  }
+  return new Date(guess);
+}
+const icsDT = dt => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const icsEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+function icsFold(line) { const out = []; let cur = ''; for (const ch of line) { if (new TextEncoder().encode(cur + ch).length > 73) { out.push(cur); cur = ' ' + ch; } else cur += ch; } out.push(cur); return out.join('\r\n'); }
+function buildICS(it) {
+  let date = it.kind === 'invest' ? it.data.maturity : (it.repeat !== 'none' || it.kind === 'med' ? (nextOcc(it) || it.date) : it.date);
+  if (!date) date = it.date;
+  const time = it.kind === 'med' ? ((it.data.times || [])[0] || '09:00') : (it.time || '09:00');
+  const start = cairoToUTC(date, time); const end = new Date(start.getTime() + 30 * 60000);
+  const who = pName(it.for_whom);
+  let title = `${itemIcon(it)} ${itemTitle(it)}`; if (it.kind === 'event' && it.data.type === 'birthday') { const a = ageOn(it, date); if (a) title += ` (${a})`; }
+  const desc = [who && 'لـ ' + who, it.amount != null ? fmtMoney(it.amount, it.currency) : '', it.data.dose || '', it.notes || '', 'من تطبيق بيتنا'].filter(Boolean).join(' — ');
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bayt//Family App//AR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    `UID:${it.id}@bayt`, `DTSTAMP:${icsDT(new Date())}`, `DTSTART:${icsDT(start)}`, `DTEND:${icsDT(end)}`, `SUMMARY:${icsEsc(title)}`, `DESCRIPTION:${icsEsc(desc)}`];
+  const rr = {yearly: 'YEARLY', monthly: 'MONTHLY', weekly: 'WEEKLY', daily: 'DAILY'}[it.kind === 'med' ? 'daily' : it.repeat];
+  if (rr && it.kind !== 'invest') L.push(`RRULE:FREQ=${rr}${it.kind === 'med' && it.data.until ? ';UNTIL=' + icsDT(cairoToUTC(it.data.until, '23:59')) : ''}`);
+  const rem = (it.remind && it.remind.length ? it.remind : [0]).slice().sort((a, b) => b - a);
+  rem.forEach(min => L.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(title)}`, min > 0 ? `TRIGGER:-PT${min}M` : 'TRIGGER:PT0M', 'END:VALARM'));
+  L.push('END:VEVENT', 'END:VCALENDAR');
+  return L.map(icsFold).join('\r\n') + '\r\n';
+}
+function exportICS(it) {
+  const ics = buildICS(it); const name = (itemTitle(it).replace(/[\\/:*?"<>|]/g, '').slice(0, 40) || 'bayt') + '.ics';
+  download(name, 'text/calendar;charset=utf-8', ics);
+  toast('افتح الملف واختار «ضيف للتقويم» 📅', 3000);
+}
+
+/* ---------- export / import ---------- */
+const CSV_SECTIONS = {
+  money: ['💸 المصاريف والدخل', it => it.kind === 'expense' || it.kind === 'income'],
+  lists: ['🛒 المشتريات والمهام', it => it.kind === 'shop' || it.kind === 'task'],
+  debts: ['🤝 علينا ولينا', it => it.kind === 'debt'],
+  savings: ['🐷 الحوشات والاستثمارات', it => it.kind === 'saving' || it.kind === 'invest'],
+  dates: ['📅 المواعيد والتطعيمات والأدوية', it => ['event', 'vaccine', 'med'].includes(it.kind)],
+  all: ['📦 كله', () => true]
+};
+function toCSV(items) {
+  const cols = [['النوع', it => KINDS[it.kind].n], ['العنوان', it => it.title], ['لمين', it => pName(it.for_whom)], ['المبلغ', it => it.amount == null ? '' : it.amount], ['العملة', it => it.currency || ''], ['الكمية', it => it.qty == null ? '' : it.qty], ['الوحدة', it => it.unit], ['التاريخ', it => it.date], ['الساعة', it => it.time], ['التكرار', it => REPEAT[it.repeat] || ''], ['الحالة', it => it.status === 'done' ? 'خلص' : 'مفتوح'], ['الأهمية', it => PRIO[it.priority] || ''], ['التصنيف', it => it.category ? catOf(it.category).name : ''], ['طريقة الدفع', it => it.method ? methodOf(it.method).name : ''], ['مين دفع', it => pName(it.paid_by)], ['فلوس مين', it => MONEY_OF[it.money_of] || ''], ['ملاحظات', it => it.notes], ['خاص', it => it.private ? 'آه' : ''], ['تفاصيل', it => Object.keys(it.data || {}).length ? JSON.stringify(it.data) : ''], ['id', it => it.id]];
+  const q = v => { v = v == null ? '' : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const rows = [cols.map(c => q(c[0])).join(',')].concat(items.map(it => cols.map(c => q(c[1](it))).join(',')));
+  return '\uFEFF' + rows.join('\r\n') + '\r\n';
+}
+function exportCSV(sec) { const [n, f] = CSV_SECTIONS[sec]; const items = all(f).sort((a, b) => (a.date || '').localeCompare(b.date || '')); download(`bayt-${sec}-${today()}.csv`, 'text/csv;charset=utf-8', toCSV(items)); toast(`اتصدّر ${items.length} سطر`); }
+function exportJSON() { const items = all(); download(`bayt-backup-${today()}.json`, 'application/json', JSON.stringify({app: 'bayt', version: VERSION, exported_at: new Date().toISOString(), settings: {people: people(), cats: cats(), methods: methods(), rates: rates()}, items}, null, 1)); toast(`اتحفظت نسخة فيها ${items.length} حاجة`); }
+async function importJSON(file) {
+  let j; try { j = JSON.parse(await file.text()); } catch (e) { toast('الملف ده مش JSON سليم'); return; }
+  const arr = Array.isArray(j) ? j : (j && Array.isArray(j.items) ? j.items : null);
+  if (!arr) { toast('مش لاقي items جوه الملف'); return; }
+  let n = 0; const now = Date.now();
+  for (const raw of arr) {
+    if (!raw || typeof raw !== 'object') continue;
+    const it = normItem(Object.assign(newItem(raw.kind || 'note'), raw));
+    if (!it.id || !/^[A-Za-z0-9_.:-]{1,80}$/.test(String(it.id))) it.id = uuid();
+    if (!it.title && !it.amount) continue;
+    it.updated_at = Math.max(now + n, (it.updated_at || 0) + 1); it.created_at = it.created_at || now; it.created_by = it.created_by || myId(); it.deleted = raw.deleted ? 1 : 0;
+    S.items.set(it.id, it); S.outbox.set(it.id, it); n++;
+  }
+  persist(); render(); toast(`اتضاف ${n} حاجة ✔️ — بترفع…`, 3000);
+  await sync('import');
+  if (!S.outbox.size) toast(`اترفع ${n} حاجة ✔️`); else toast('اتحفظ على الموبايل وهيترفع لما النت يرجع');
+}
+
+/* ---------- files ---------- */
+function pickFile() { const i = $('#fileIn'); i.value = ''; i.click(); }
+function openUploadSheet(file) {
+  if (file.size > 20 * 1024 * 1024) { toast('الملف أكبر من 20 ميجا'); return; }
+  const isImg = /^image\//.test(file.type); const url = isImg ? URL.createObjectURL(file) : '';
+  const base = file.name.replace(/\.[^.]+$/, '');
+  openSheet({title: '📎 ارفع ملف', body: `${isImg ? `<div class="fview"><img src="${url}" alt="" style="max-height:220px"></div>` : `<div class="note-box">📄 ${esc(file.name)} · ${Math.round(file.size / 1024)} KB</div>`}
+    <form data-form="upload">${fld('الاسم', inp('title', base))}${fld('لمين؟', chipsPick('for_whom', '', [['', 'مش محدد'], ...people().map(p => [p.id, esc((p.emoji ? p.emoji + ' ' : '') + p.name)])]))}<div class="fld"><button type="button" class="toggle" data-act="togglePick" data-name="private" data-on="1" data-off="0">🔒 خاص بيا<span class="sw"></span></button><input type="hidden" name="private" value="0"></div></form>`,
+    foot: `<button class="btn" data-act="closeSheet">إلغاء</button><button class="btn pri" id="upGo">⬆️ ارفع</button>`,
+    onMount: w => { $('#upGo', w).onclick = async () => {
+      const b = $('#upGo', w); if (b.disabled) return; b.disabled = true; b.textContent = 'بيترفع…';
+      const f = new FormData($('form', w)); const fd = new FormData(); fd.append('file', file, file.name); fd.append('title', String(f.get('title') || base)); fd.append('for_whom', String(f.get('for_whom') || '')); fd.append('private', String(f.get('private') || '0'));
+      try { const r = await api('POST', '/api/files', fd, {timeout: 120000}); const it = normItem((r && r.item) || r); if (it && it.id) { S.items.set(it.id, it); persist(); } closeSheet(); render(); toast('اترفع ✔️'); sync('file'); }
+      catch (e) { b.disabled = false; b.textContent = '⬆️ ارفع'; toast(e.status === 0 ? 'محتاج نت عشان ترفع ملفات' : (e.message || 'حصلت مشكلة')); }
+    }; }, onClose: () => url && URL.revokeObjectURL(url)});
+}
+async function openFile(id) {
+  const it = S.items.get(id); if (!it) return; const u = fileUrl(it); const isImg = /^image\//.test(it.data.mime || '');
+  openSheet({title: `📎 ${esc(itemTitle(it))}`, body: `${isImg ? `<div class="fview"><img src="${esc(u)}" alt="${esc(itemTitle(it))}"></div>` : `<div class="empty"><span class="e">📄</span>${esc(it.data.name || '')}</div>`}<div class="hint" style="margin-top:10px">${esc(pName(it.for_whom))} ${it.notes ? '· ' + esc(it.notes) : ''}</div>`,
+    foot: `<button class="btn" data-act="editFileMeta" data-id="${it.id}">✏️ تعديل</button><button class="btn pri" data-act="openFileExt" data-id="${it.id}">↗️ افتح</button>`});
+}
+function openFileExt(id) {
+  const it = S.items.get(id); let u = fileUrl(it);
+  if (u.startsWith('data:')) { const [h, b] = u.split(','); const mime = (h.match(/data:([^;]+)/) || [])[1] || 'application/octet-stream'; const bin = h.includes('base64') ? atob(b) : decodeURIComponent(b); const arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); u = URL.createObjectURL(new Blob([arr], {type: mime})); }
+  const w = window.open(u, '_blank'); if (!w) location.href = u;
+}
+
+/* ---------- settings sheets ---------- */
+function listEditor(key, title, list, withEmoji) {
+  const rowE = (x, i) => `<div class="quick" data-row="${i}" data-id="${esc(x.id)}">${withEmoji ? `<input class="in" style="flex:0 0 64px;text-align:center" name="emoji" value="${esc(x.emoji || '')}" aria-label="إيموجي">` : ''}<input class="in" name="name" value="${esc(x.name)}" aria-label="الاسم"><button type="button" class="btn sm bad" data-act="rmRow" ${x.id === 'home' ? 'disabled' : ''} aria-label="امسح">✕</button></div>`;
+  openSheet({title, body: `<div id="rows">${list.map(rowE).join('')}</div><button class="btn block" style="margin-top:10px" id="addRow">＋ ضيف</button>${key === 'people' ? '<p class="hint">«البيت» بيتحط على الحاجات المشتركة. ممكن تضيف جدو/تيتة/الدادة.</p>' : ''}`,
+    foot: `<button class="btn" data-act="closeSheet">إلغاء</button><button class="btn pri" id="saveRows">حفظ</button>`,
+    onMount: w => {
+      $('#addRow', w).onclick = () => { const d = document.createElement('div'); d.innerHTML = rowE({id: '', name: '', emoji: ''}, Date.now()); $('#rows', w).appendChild(d.firstChild); const ins = $$('[name=name]', w); ins[ins.length - 1].focus(); };
+      $('#saveRows', w).onclick = () => {
+        const out = []; const used = new Set();
+        $$('[data-row]', w).forEach(r => { const name = $('[name=name]', r).value.trim(); if (!name) return; let id = r.dataset.id || (key.slice(0, 1) + '_' + uuid().slice(0, 6)); while (used.has(id)) id += '_'; used.add(id); const o = {id, name}; if (withEmoji) o.emoji = $('[name=emoji]', r).value.trim(); out.push(o); });
+        if (!out.length) { toast('لازم حاجة واحدة على الأقل'); return; }
+        closeSheet(); saveSetting(key, out); toast('اتحفظ ✔️');
+      };
+    }});
+}
+function ratesSheet() {
+  const r = rates();
+  openSheet({title: '💱 الأسعار بالجنيه', body: `<form data-form="rates" class="rate-grid">${[['usd', 'الدولار $'], ['eur', 'اليورو €'], ['sar', 'الريال السعودي'], ['gold24', 'دهب ٢٤ (الجرام)'], ['gold21', 'دهب ٢١ (الجرام)'], ['gold18', 'دهب ١٨ (الجرام)']].map(([k, n]) => `<label><span class="hint">${n}</span><input class="in ltr" name="${k}" inputmode="decimal" value="${esc(r[k])}"></label>`).join('')}<button class="btn pri block" style="grid-column:1/-1" type="submit">حفظ</button></form><p class="hint">بتستخدم عشان نحسب قيمة الدهب والدولار بالجنيه. حدّثها من أي موقع أسعار.</p>`});
+}
+async function inviteSheet() {
+  openSheet({title: '💌 ضيف حد للبيت', body: `<div class="spin"></div>`});
+  try {
+    const r = await api('POST', '/api/invite', {}); const code = typeof r === 'string' ? r : r.code;
+    const link = (HTTP ? location.origin : 'https://bayt.example') + '/#join=' + code;
+    setSheetBody(`<p>ابعت اللينك ده لتقى (واتساب مثلاً). تفتحه من Safari، تكتب اسمها، وبعدين «إضافة للشاشة الرئيسية».</p><div class="code">${esc(link)}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button class="btn pri" id="cpL">📋 انسخ اللينك</button><button class="btn" id="shL">📤 ابعته</button></div><p class="hint">اللينك بيشتغل مرة واحدة ولمدة ٧ أيام.${DEMO ? ' (في النسخة التجريبية ده لينك مثال؛ في الحقيقية هيبقى لينك موقعك.)' : ''}</p>`);
+    const w = topSheet(); $('#cpL', w).onclick = () => copyText(link);
+    $('#shL', w).onclick = async () => { if (navigator.share) { try { await navigator.share({title: 'بيتنا', text: 'ادخلي على بيتنا من اللينك ده 🏡', url: link}); } catch (e) {} } else copyText(link); };
+  } catch (e) { setSheetBody(`<div class="empty">${e.status === 0 ? 'محتاج نت عشان أعمل لينك دعوة' : 'حصلت مشكلة: ' + esc(e.message)}</div>`); }
+}
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = () => !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
+function notifSheet() {
+  const perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+  const guide = isIOS() && !isStandalone() ? `<div class="note-box">📲 على الآيفون الإشعارات بتشتغل بس لو:<br>١- تفتح بيتنا في Safari ← زرار المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».<br>٢- تفتح التطبيق من الأيقونة اللي ظهرت.<br>٣- تيجي هنا وتدوس «شغّل الإشعارات».</div>` : '';
+  openSheet({title: '🔔 الإشعارات', body: `${guide}<p>هيجيلك تنبيه قبل أعياد الميلاد، التطعيمات، الفواتير، والمهام المستعجلة، وملخص الساعة ٩ الصبح.</p><div class="note-box">الحالة: <b>${perm === 'granted' ? '✅ شغالة' : perm === 'denied' ? '⛔ مقفولة من إعدادات الموبايل' : perm === 'unsupported' ? 'مش مدعومة هنا' : 'لسه مش شغالة'}</b></div>
+    <div style="display:grid;gap:10px"><button class="btn pri block" data-act="pushOn">🔔 شغّل الإشعارات</button><button class="btn block" data-act="pushTest">🧪 ابعتلي إشعار تجربة</button><button class="btn block" data-act="pushOff">🔕 اقفلها على الموبايل ده</button></div><p class="hint">💡 للحاجات اللي مينفعش تتنسي (زي التطعيمات) افتح الحاجة ودوس «📅 ضيفه لتقويم الآيفون» عشان يرن زي المنبه.</p>`});
+}
+function b64uToBytes(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); s += '='.repeat((4 - s.length % 4) % 4); const b = atob(s); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+async function pushOn() {
+  if (DEMO) { toast('في النسخة التجريبية الإشعارات مش شغالة — جرّبها في النسخة الحقيقية 🙂', 3200); return; }
+  if (isIOS() && !isStandalone()) { toast('افتح بيتنا من الأيقونة اللي على الشاشة الرئيسية الأول 📲', 3800); return; }
+  if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) { toast('الموبايل/المتصفح ده مش بيدعم الإشعارات'); return; }
+  let perm;
+  try { perm = await Notification.requestPermission(); } catch (e) { perm = Notification.permission; }
+  if (perm !== 'granted') { toast('الإذن اتقفل — افتحه من الإعدادات › الإشعارات › بيتنا', 4000); return; }
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const kr = await api('GET', '/api/push/key'); const key = typeof kr === 'string' ? kr.trim().replace(/^"|"$/g, '') : (kr.key || kr.publicKey || kr.vapid || kr.public_key);
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64uToBytes(key)});
+    await api('POST', '/api/push/subscribe', {subscription: sub.toJSON ? sub.toJSON() : sub});
+    toast('الإشعارات اشتغلت 🔔'); closeSheet(); render();
+  } catch (e) { toast('معرفتش أشغّل الإشعارات: ' + (e.message || e), 4000); }
+}
+async function pushOff() {
+  try { if ('serviceWorker' in navigator && !DEMO) { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) { await api('POST', '/api/push/unsubscribe', {endpoint: sub.endpoint, subscription: sub.toJSON()}); await sub.unsubscribe(); } } toast('اتقفلت على الموبايل ده'); } catch (e) { toast('حصلت مشكلة'); }
+}
+async function pushTest() { try { const r = await api('POST', '/api/push/test', {}); toast(DEMO ? 'في التجريبي مفيش إشعارات حقيقية، بس الزرار شغال ✔️' : (r && r.sent === 0 ? 'مفيش موبايل مشترك — شغّل الإشعارات الأول' : 'اتبعت 🔔 — لو مجاش خلال دقيقة شغّل الإشعارات تاني'), 3200); } catch (e) { toast(e.status === 0 ? 'محتاج نت' : e.status === 400 ? 'شغّل الإشعارات على الموبايل ده الأول 🔔' : 'معرفتش أبعت: ' + e.message, 3200); } }
+function exportSheet() {
+  openSheet({title: '📤 تصدير', body: `<p class="hint">ملفات CSV بتفتح في Excel وبالعربي مظبوط.</p><div style="display:grid;gap:10px">${Object.entries(CSV_SECTIONS).map(([k, [n]]) => `<button class="btn block" data-act="csv" data-sec="${k}">${n} (CSV)</button>`).join('')}<button class="btn pri block" data-act="json">💾 نسخة احتياطية كاملة (JSON)</button></div>`});
+}
+function recoverySheet() {
+  openSheet({title: '🔑 كود الاسترجاع', body: `<p>لو غيّرت الموبايل أو مسحت التطبيق، الكود ده بيرجّعك لنفس البيت. <b>احتفظ بيه في مكان آمن ومتبعتهوش لحد.</b></p><div id="recBox"><button class="btn block" id="showRec">👁️ اظهر الكود</button></div>`,
+    onMount: w => { $('#showRec', w).onclick = () => { $('#recBox', w).innerHTML = `<div class="code">${esc(S.token || '')}</div><button class="btn pri block" style="margin-top:10px" id="cpRec">📋 انسخه</button>`; $('#cpRec', w).onclick = () => copyText(S.token || ''); }; }});
+}
+function groqSheet() {
+  openSheet({title: '🧠 مفتاح Groq (اختياري)', body: `<p>من غيره التطبيق بيستخدم الذكاء الاصطناعي المجاني بتاع Cloudflare. لو حطيت مفتاح Groq المجاني، فهم الصوت بيبقى أسرع وأدق.</p><p class="hint">هات مفتاح من console.groq.com ← API Keys. المفتاح بيتحفظ على السيرفر بس ومبيرجعش للموبايل.</p><div class="note-box">الحالة: <b>${S.settings.groq ? '✅ متسجل' : 'مش متسجل'}</b></div>${fld('المفتاح', '<input class="in ltr" id="gk" type="password" placeholder="gsk_..." autocomplete="off">')}`,
+    foot: `${S.settings.groq ? '<button class="btn bad" id="gkDel">امسحه</button>' : ''}<button class="btn pri" id="gkSave">حفظ</button>`,
+    onMount: w => {
+      const go = async v => { try { await api('POST', '/api/settings', {key: 'groq_key', value: v}); S.settings.groq = !!v; persist(); closeSheet(); render(); toast(v ? 'اتحفظ ✔️' : 'اتمسح'); } catch (e) { toast(e.status === 0 ? 'محتاج نت' : e.status === 403 ? 'صاحب البيت بس اللي يقدر يحط المفتاح' : e.message, 3200); } };
+      $('#gkSave', w).onclick = () => { const v = $('#gk', w).value.trim(); if (!v) { toast('اكتب المفتاح'); return; } go(v); };
+      const d = $('#gkDel', w); if (d) d.onclick = () => go('');
+    }});
+}
+function aboutSheet() {
+  openSheet({title: 'ℹ️ عن بيتنا', body: `<div class="empty"><span class="e">🏡</span><b style="font-size:20px;color:var(--ink)">بيتنا</b><br>نسخة <span class="ltr">${VERSION}</span>${DEMO ? ' (تجريبية)' : ''}</div><p>كل حاجات البيت في مكان واحد، بصوتك، وبيشتغل من غير نت ويتزامن لما النت يرجع. مجاني ١٠٠٪ على Cloudflare.</p><div class="note-box">📦 على الموبايل: ${all().length} حاجة · ${S.outbox.size} مستنية رفع</div>
+    <div style="display:grid;gap:10px"><button class="btn block" data-act="checkUpdate">🔄 دوّر على تحديث</button><button class="btn block bad" data-act="unlinkPhone">🚪 افصل الموبايل ده</button></div>`});
+}
+
+/* ---------- onboarding screens ---------- */
+function screenHTML(inner) { return `${DEMO ? `<div class="demo-bar">🧪 نسخة تجريبية<button data-act="demoReset">ابدأ من جديد</button></div>` : ''}<div class="onb">${inner}</div>`; }
+function showSetup() {
+  S.screen = 'setup';
+  $('#app').innerHTML = screenHTML(`<div class="logo">🏡</div><h1>أهلاً في بيتنا</h1><p>المشتريات، المصاريف، المواعيد، التطعيمات والأدوية… كله في مكان واحد، وبصوتك.</p><form data-form="setup"><input class="in" name="name" placeholder="اسمك إيه؟" autocomplete="given-name" required><button class="btn pri block" type="submit">يلا نبدأ ✨</button></form><p class="hint">أول واحد يدخل بيبقى صاحب البيت، وبعدين يبعت لينك للباقيين.</p>`);
+}
+function showJoin(code) {
+  S.screen = 'join'; S.joinCode = code;
+  $('#app').innerHTML = screenHTML(`<div class="logo">💌</div><h1>اتعزمت على بيتنا</h1><p>اكتب اسمك وهتدخل على نفس البيت وتشوف كل الحاجات المشتركة.</p><form data-form="join"><input class="in" name="name" placeholder="اسمك إيه؟" autocomplete="given-name" required><button class="btn pri block" type="submit">ادخل 🏡</button></form>`);
+}
+function showUnlinked(offline) {
+  S.screen = 'unlinked';
+  $('#app').innerHTML = screenHTML(`<div class="logo">🔗</div><h1>الموبايل ده مش متربط</h1><p>${offline ? 'مفيش نت دلوقتي. أول مرة لازم يكون في نت عشان تربط الموبايل.' : 'افتح لينك الدعوة اللي اتبعتلك، أو اطلب من حد في البيت يبعتلك واحد من «المزيد ← ضيف حد للبيت».'}</p>
+  <form data-form="relink"><div class="fld" style="text-align:start"><div class="lb">عندك كود استرجاع؟</div><input class="in ltr" name="code" placeholder="الصق الكود هنا" autocomplete="off"></div><button class="btn pri block" type="submit">اربط 🔑</button></form>${offline ? '<button class="btn block" style="margin-top:10px" data-act="reboot">🔄 جرّب تاني</button>' : ''}`);
+}
+function unlinked() { tokenSet(null); S.me = null; S.screen = 'unlinked'; closeAllSheets(); showUnlinked(false); }
+async function enterApp(r) {
+  if (!r || !r.token) throw new Error('no token');
+  tokenSet(r.token); S.me = {user: r.user || null}; S.since = 0; S.items.clear(); S.outbox.clear(); persist();
+  history.replaceState(null, '', location.pathname + location.search);
+  S.screen = 'app'; shell(); render(); await sync('boot'); startLoops();
+}
+
+/* ---------- actions ---------- */
+const ACT = {
+  tab: el => { S.tab = el.dataset.tab; closeAllSheets(); render(); window.scrollTo(0, 0); },
+  goMoney: el => { S.tab = 'money'; S.moneySeg = el.dataset.seg; render(); window.scrollTo(0, 0); },
+  goLists: el => { S.tab = 'lists'; S.listSeg = el.dataset.seg; render(); window.scrollTo(0, 0); },
+  listSeg: el => { S.listSeg = el.dataset.v; render(); }, listWho: el => { S.listWho = el.dataset.v; render(); },
+  moneySeg: el => { S.moneySeg = el.dataset.v; render(); }, expBy: el => { S.expBy = el.dataset.v; render(); },
+  moreSeg: el => { S.moreSeg = el.dataset.v; render(); },
+  month: el => { S.month = monthKey(addMonths(S.month + '-01', +el.dataset.d)); render(); },
+  calMonth: el => { S.cal = monthKey(addMonths(S.cal + '-01', +el.dataset.d)); S.calDay = S.cal === monthKey(today()) ? today() : S.cal + '-01'; render(); },
+  calDay: el => { S.calDay = el.dataset.d; if (monthKey(el.dataset.d) !== S.cal) S.cal = monthKey(el.dataset.d); render(); },
+  showDone: () => { S.showDone = !S.showDone; render(); },
+  clearDone: async () => { const done = all(it => it.kind === S.listSeg && it.status === 'done' && (S.listWho === 'all' || it.for_whom === S.listWho)); if (!done.length) return; if (!await confirmSheet(`هنمسح ${done.length} حاجة خلصت؟`, 'امسح')) return; done.forEach(it => upsert(Object.assign({}, it, {deleted: 1}), {silent: true})); render(); toast('اتمسحوا 🧹'); },
+  toggle: el => toggleDone(el.dataset.id),
+  edit: el => { const it = S.items.get(el.dataset.id); if (!it) return; if (it.kind === 'file') return openFile(it.id); openItemForm(it); },
+  editFileMeta: el => { closeSheet(); const it = S.items.get(el.dataset.id); if (it) openItemForm(it); },
+  add: () => openKindPicker(), addKind: el => startNew(el.dataset.kind, el.dataset.who ? {for_whom: el.dataset.who} : {}),
+  addOnDay: el => openKindPicker({date: el.dataset.d}),
+  pickKind: el => { const d = el.dataset.d; closeSheet(); startNew(el.dataset.kind, d ? {date: d} : {}); },
+  formKind: el => { const w = topSheet(); readForm($('form[data-form=item]', w), F.item); const k = el.dataset.v; const it = F.item; it.kind = k; it.data = {}; if (k === 'invest') it.data = {type: 'gold', karat: 21}; if (k === 'event') { it.data = {type: 'birthday'}; it.repeat = 'yearly'; } if (k === 'debt') it.data = {dir: 'we_owe', paid: 0}; if (k === 'med') { it.data = {times: ['08:00', '20:00']}; it.date = it.date || today(); } if (k === 'expense' || k === 'income') { it.date = it.date || today(); it.paid_by = it.paid_by || myPersonId(); } if (!['event', 'med'].includes(k) && it.repeat !== 'none' && k !== 'task') it.repeat = 'none'; it.remind = (DEF_REMIND[k] && (k !== 'task' || it.date)) ? DEF_REMIND[k].slice() : []; $('.sheet-h h2', w).textContent = `${KINDS[k].ic} ${KINDS[k].n}`; rerenderForm(); },
+  pick: el => {
+    const box = el.closest('[data-pick]'); const name = box.dataset.pick; const multi = box.dataset.multi === '1'; const hid = $(`input[name="${name}"]`, box);
+    if (multi) { el.classList.toggle('on'); hid.value = $$('.chip.on', box).map(c => c.dataset.v).join(','); }
+    else { $$('.chip', box).forEach(c => c.classList.toggle('on', c === el)); hid.value = el.dataset.v; }
+    if (name === 'who') V.who = el.dataset.v;
+    if (name === 'repeat' && F) F.item._repeatTouched = true;
+    if ((name === 'd_type' || name === 'd_dir') && F && topSheet() && $('form[data-form=item]', topSheet())) { rerenderForm(); }
+  },
+  togglePick: el => { const hid = el.parentElement.querySelector(`input[name="${el.dataset.name}"]`); const on = !el.classList.contains('on'); el.classList.toggle('on', on); hid.value = on ? el.dataset.on : el.dataset.off; },
+  addTime: () => { const b = $('#timesBox'); if (!b || b.children.length >= 4) return; const i = document.createElement('input'); i.className = 'in'; i.type = 'time'; i.name = 'd_times'; i.value = '14:00'; b.appendChild(i); },
+  saveForm: () => saveForm(),
+  del: async el => { const id = el.dataset.id; if (!await confirmSheet('هتمسح الحاجة دي؟', 'امسح')) return; closeAllSheets(); removeItem(id); },
+  ics: el => { const it = S.items.get(el.dataset.id); if (it) exportICS(it); },
+  debtPay: el => { const it = S.items.get(el.dataset.id); if (!it) return; openSheet({title: '💵 سجّل دفعة', body: `<p>فاضل ${fmtMoney(remaining(it), it.currency)}</p>${fld('دفعنا كام؟', `<input class="in" id="payAmt" inputmode="decimal" value="${esc(remaining(it))}">`)}`, foot: `<button class="btn" data-act="closeSheet">إلغاء</button><button class="btn pri" id="payGo">سجّل</button>`, onMount: w => { $('#payGo', w).onclick = () => { const a = num($('#payAmt', w).value); if (!a) { toast('اكتب المبلغ'); return; } const paid = (+it.data.paid || 0) + a; const upd = Object.assign({}, it, {data: Object.assign({}, it.data, {paid}), status: paid >= (it.amount || 0) ? 'done' : 'open'}); closeAllSheets(); upsert(upd); toast(paid >= (it.amount || 0) ? 'خلص الدين 🎉' : 'اتسجلت الدفعة ✔️'); }; }}); },
+  voice: () => openVoice(), recStart: () => recStart(), recStop: () => recStop(false), recCancel: () => recStop(true),
+  parseText: () => parseText(),
+  voiceAgain: () => { V.state = 'idle'; V.drafts = []; renderVoice(); },
+  draftRm: el => { syncDraftsFromDOM(); V.drafts.splice(+el.dataset.i, 1); renderVoice(); },
+  draftPriv: el => { syncDraftsFromDOM(); const d = V.drafts[+el.dataset.i]; d.private = d.private ? 0 : 1; el.classList.toggle('on', !!d.private); },
+  draftMore: el => { syncDraftsFromDOM(); const i = +el.dataset.i; const d = V.drafts[i]; openItemForm(d, {draft: true, onSave: it => { V.drafts[i] = it; renderVoice(); }}); },
+  saveDrafts: () => saveDrafts(),
+  closeSheet: () => closeSheet(),
+  upload: () => pickFile(), openFile: el => { if (topSheet()) closeAllSheets(); openFile(el.dataset.id); }, openFileExt: el => openFileExt(el.dataset.id),
+  setInvite: () => inviteSheet(), setNotif: () => notifSheet(), setPeople: () => listEditor('people', '👨‍👩‍👧‍👧 الأشخاص', people(), true), setCats: () => listEditor('cats', '🏷️ التصنيفات', cats(), true), setMethods: () => listEditor('methods', '💳 الكروت وطرق الدفع', methods(), false), setRates: () => ratesSheet(),
+  setExport: () => exportSheet(), setImport: () => { const i = $('#importIn'); i.value = ''; i.click(); }, setRecovery: () => recoverySheet(), setGroq: () => groqSheet(), setAbout: () => aboutSheet(),
+  setPrivate: () => openSheet({title: '🔒 خاص بيا', body: `<p>أي حاجة تعلّم عليها «خاص بيا» بتفضل ليك إنت بس: محدش تاني في البيت هيشوفها في القوايم ولا المصاريف ولا هيجيله إشعار بيها.</p><p class="hint">مثلاً: هدية مفاجأة لتقى 🎁، أو مصروف شخصي.</p>`}),
+  csv: el => exportCSV(el.dataset.sec), json: () => exportJSON(),
+  pushOn: () => pushOn(), pushOff: () => pushOff(), pushTest: () => pushTest(),
+  checkUpdate: () => { checkVersion(true); }, unlinkPhone: async () => { if (!await confirmSheet('الموبايل ده هيتفصل عن البيت. هتحتاج كود الاسترجاع أو لينك دعوة عشان ترجع. البيانات اللي على السيرفر مش هتتمسح.', 'افصل')) return; S.dead = true; clearTimeout(persistT); await KV.clear(); tokenSet(null); location.reload(); },
+  rmRow: el => el.closest('[data-row]').remove(),
+  demoReset: async () => { if (!await confirmSheet('هترجع النسخة التجريبية لأولها بالمثال الكامل؟', 'آه، ابدأ من جديد', false)) return; S.dead = true; clearTimeout(persistT); Fake.reset(); await KV.clear(); tokenSet(null); try { sessionStorage.clear(); } catch (e) {} location.hash = ''; location.reload(); },
+  reboot: () => location.reload()
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const fn = ACT[el.dataset.act]; if (!fn) return;
+  e.preventDefault(); fn(el, e);
+});
+document.addEventListener('change', e => { if (e.target.matches('[data-df=kind]')) { syncDraftsFromDOM(); renderVoice(); } });
+document.addEventListener('submit', async e => {
+  const f = e.target; const k = f.dataset.form; if (!k) return; e.preventDefault();
+  const fd = new FormData(f);
+  if (k === 'quick') {
+    const raw = String(fd.get('q') || '').trim(); if (!raw) { toast('اكتب الحاجة الأول ✍️'); const i = $('[name=q]', f); if (i) i.focus(); return; }
+    const m = normDigits(raw).match(/^(.*?)(?:\s+(\d+(?:\.\d+)?)\s*(.*))?$/); const title = (m && m[1]) || raw;
+    const extra = {for_whom: S.listWho !== 'all' ? S.listWho : (S.listSeg === 'shop' ? 'home' : '')};
+    if (S.listSeg === 'shop' && m && m[2]) { extra.qty = +m[2]; extra.unit = (m[3] || '').trim(); }
+    if (/مستعجل|ضروري/.test(raw)) extra.priority = 'urgent';
+    upsert(newItem(S.listSeg, Object.assign(extra, {title: S.listSeg === 'shop' ? title.replace(/مستعجل|ضروري/g, '').trim() : raw.replace(/مستعجل|ضروري/g, '').trim()})));
+    setTimeout(() => { const i = $('[data-form=quick] [name=q]'); if (i) { i.value = ''; i.focus(); } }, 0);
+    return;
+  }
+  if (k === 'rates') { const r = Object.assign({}, rates()); for (const [kk, v] of fd.entries()) { const n = num(v); if (n != null) r[kk] = n; } if (sheets.length) closeSheet(); saveSetting('rates', r); toast('الأسعار اتحفظت ✔️'); return; }
+  if (k === 'item') { saveForm(); return; }
+  const btn = $('button[type=submit]', f); if (btn) btn.disabled = true;
+  try {
+    if (k === 'setup') { const name = String(fd.get('name') || '').trim(); if (!name) return; await enterApp(await api('POST', '/api/setup', {name})); }
+    if (k === 'join') { const name = String(fd.get('name') || '').trim(); if (!name) return; await enterApp(await api('POST', '/api/join', {code: S.joinCode, name})); toast(`أهلاً ${name} 🏡`); }
+    if (k === 'relink') { const code = String(fd.get('code') || '').trim(); if (!code) return; const r = await api('POST', '/api/relink', {token: code}).catch(e => { if (e.status === 401 || e.status === 403 || e.status === 404) return null; throw e; }); if (!r || r.ok === false) { toast('الكود ده مش صح'); return; } await enterApp({token: code, user: r.user}); }
+  } catch (e) { toast(e.status === 0 ? 'مفيش نت 📴' : e.status === 409 ? 'البيت ده متعمل قبل كده — اطلب لينك دعوة' : e.status === 400 || e.status === 410 || e.status === 404 ? 'اللينك ده انتهى أو اتستخدم قبل كده' : 'حصلت مشكلة: ' + e.message, 3500); }
+  finally { if (btn) btn.disabled = false; }
+});
+$('#fileIn').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) openUploadSheet(f); });
+$('#importIn').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) importJSON(f); });
+
+/* ---------- update check + loops ---------- */
+async function checkVersion(manual) {
+  if (DEMO || !HTTP) { if (manual) toast('إنت على آخر نسخة ✔️'); return; }
+  checkVersion.last = Date.now();
+  try {
+    const r = await api('GET', '/api/version'); const v = typeof r === 'string' ? r.trim().replace(/^"|"$/g, '') : (r && (r.version || r.v));
+    if (v && v !== VERSION) {
+      const k = 'bayt_reloaded_' + v;
+      if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); clearTimeout(persistT); await Promise.all([KV.set('items', Array.from(S.items.values())), KV.set('outbox', Array.from(S.outbox.values()))]); location.reload(); return; }
+    }
+    if (manual) toast(v && v !== VERSION ? 'في نسخة جديدة — اقفل التطبيق وافتحه تاني' : 'إنت على آخر نسخة ✔️');
+  } catch (e) { if (manual) toast('محتاج نت'); }
+}
+let loopsOn = false;
+function startLoops() {
+  if (loopsOn) return; loopsOn = true;
+  setInterval(() => { if (document.visibilityState === 'visible' && S.screen === 'app') sync('tick'); }, 20000);
+  setInterval(() => checkVersion(), 30 * 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.screen === 'app') { sync('visible'); if (S.tab === 'home') render(); if (Date.now() - (checkVersion.last || 0) > 60000) checkVersion(); } });
+  window.addEventListener('online', () => { S.online = true; sync('online'); });
+  window.addEventListener('offline', () => { S.online = false; renderNet(); });
+}
+
+/* ---------- boot ---------- */
+async function boot() {
+  if (!DEMO && HTTP && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if (DEMO) Fake.init();
+  await loadLocal();
+  S.token = tokenGet() || S.token;
+  const jm = location.hash.match(/join=([\w-]+)/); const join = jm && jm[1];
+  if (join && !S.token) return showJoin(join);
+  if (join && S.token) { history.replaceState(null, '', location.pathname + location.search); setTimeout(() => toast('الموبايل ده متربط خلاص 👍'), 300); }
+  if (DEMO && !S.token) tokenSet(Fake.demoToken());
+  if (!S.token) {
+    try { const st = await api('GET', '/api/state'); const setup = typeof st === 'object' && st ? (st.setup !== undefined ? !!st.setup : true) : true; return setup ? showUnlinked(false) : showSetup(); }
+    catch (e) { return showUnlinked(true); }
+  }
+  S.screen = 'app'; shell(); render();
+  await sync('boot');
+  startLoops(); checkVersion();
+}
+
+/* ---------- local rule-based parser (offline fallback + demo) ---------- */
+const MONTH_RX = [['يناير'], ['فبراير', 'فبراير'], ['مارس'], ['أبريل', 'ابريل', 'إبريل'], ['مايو'], ['يونيو', 'يونية'], ['يوليو', 'يولية'], ['أغسطس', 'اغسطس'], ['سبتمبر'], ['أكتوبر', 'اكتوبر'], ['نوفمبر'], ['ديسمبر']];
+const WD_RX = [['الحد', 'الأحد', 'الاحد'], ['الاتنين', 'الإثنين', 'الاثنين'], ['التلات', 'الثلاثاء', 'التلاتاء'], ['الأربع', 'الاربع', 'الأربعاء', 'الاربعاء'], ['الخميس'], ['الجمعة', 'الجمعه'], ['السبت']];
+function parseDateWords(s) {
+  const T = today(); let m;
+  if (/بعد\s*بكر[ةه]/.test(s)) return {date: addDays(T, 2), rx: /بعد\s*بكر[ةه]/};
+  if (/بكر[ةه]/.test(s)) return {date: addDays(T, 1), rx: /بكر[ةه]/};
+  if (/النهارد[ةه]/.test(s)) return {date: T, rx: /النهارد[ةه]/};
+  if ((m = s.match(/بعد\s+(\d+)\s*(يوم|أيام|ايام)/))) return {date: addDays(T, +m[1]), rx: m[0]};
+  if (/بعد\s*(أسبوع|اسبوع)|الأسبوع الجاي|الاسبوع الجاي/.test(s)) return {date: addDays(T, 7), rx: /بعد\s*(أسبوع|اسبوع)|الأسبوع الجاي|الاسبوع الجاي/};
+  if (/أول\s*الشهر|اول\s*الشهر/.test(s)) return {date: monthKey(addMonths(T.slice(0, 8) + '01', 1)) + '-01', rx: /أول\s*الشهر|اول\s*الشهر/};
+  if (/آخر\s*الشهر|اخر\s*الشهر/.test(s)) { const d = pd(T); return {date: ymd(new Date(d.getFullYear(), d.getMonth() + 1, 0)), rx: /آخر\s*الشهر|اخر\s*الشهر/}; }
+  for (let i = 0; i < 12; i++) for (const n of MONTH_RX[i]) {
+    const r = new RegExp('(?:يوم\\s*)?(\\d{1,2})\\s*' + n + '(?:\\s*(\\d{4}))?');
+    if ((m = s.match(r))) { const y0 = pd(T).getFullYear(); let y = m[2] ? +m[2] : y0; let d = `${y}-${pad(i + 1)}-${pad(Math.min(+m[1], 31))}`; if (!m[2] && d < T) d = `${y0 + 1}-${pad(i + 1)}-${pad(+m[1])}`; return {date: d, rx: m[0]}; }
+  }
+  if ((m = s.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/))) { const y0 = pd(T).getFullYear(); let y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : y0; let d = `${y}-${pad(+m[2])}-${pad(+m[1])}`; if (!m[3] && d < T) d = `${y0 + 1}-${pad(+m[2])}-${pad(+m[1])}`; return {date: d, rx: m[0]}; }
+  for (let i = 0; i < 7; i++) for (const n of WD_RX[i]) {
+    const r = new RegExp('(?:يوم\\s*)?' + n + '(?:\\s*(?:الجاي|الجاية|اللي جاي))?(?=\\s|$)');
+    if ((m = s.match(r))) { let d = addDays(T, 1); while (pd(d).getDay() !== i) d = addDays(d, 1); return {date: d, rx: m[0]}; }
+  }
+  if ((m = s.match(/يوم\s+(\d{1,2})(?!\s*(?:يوم|أيام))/))) { const n = +m[1]; let d = T.slice(0, 8) + pad(n); if (d < T) d = monthKey(addMonths(T.slice(0, 8) + '01', 1)) + '-' + pad(n); return {date: d, rx: m[0]}; }
+  return null;
+}
+function parseTimeWords(s) {
+  const m = s.match(/الساع[ةه]\s*(\d{1,2})(?:[:.](\d{2}))?\s*(الصبح|صباحا|ص|الضهر|العصر|المغرب|بالليل|بليل|مساء|م)?/);
+  if (!m) return null; let h = +m[1]; const mi = +(m[2] || 0); const ap = m[3] || '';
+  if (/الضهر|العصر|المغرب|بالليل|بليل|مساء|^م$/.test(ap) && h < 12) h += 12; else if (!ap && h >= 1 && h <= 6) h += 12;
+  return {time: `${pad(h % 24)}:${pad(mi)}`, rx: m[0]};
+}
+const CAT_KW = [['car', /بنزين|عربي[ةه]|جراج|موقف|زيت العربية|ميكانيكي|أوبر|اوبر|كريم|مواصلات/], ['food', /سوبر|ماركت|بقال|خضار|فاكه|لحم|فراخ|سمك|عيش|لبن|رز|بيض|جبن|كارفور|هايبر|أكل|اكل/], ['bills', /كهربا|كهرباء|نت|إنترنت|انترنت|مي[ةه] |غاز|تليفون|موبايل|رصيد|فاتور/], ['health', /دكتور|صيدلي|دوا|تحاليل|أشع[ةه]|اشع[ةه]|مستشفى|كشف/], ['school', /مدرس|حضان|مصاريف الدراس|كتب|درس/], ['clothes', /لبس|هدوم|جزم|شوز|فستان|بنطلون/], ['outing', /مطعم|خروج|سينما|كافيه|قهو[ةه]|طلبات|ديليفري/], ['gifts', /هدي[ةه]|هدايا/], ['kids', /بامبرز|حفاض|لعب[ةه]|ألعاب|العاب|لبن الأطفال|لبن تيا/], ['home', /سباك|كهربائي|نجار|تصليح|صيان[ةه]|منظف|غسيل/]];
+const CAT_HINT = {food: /أكل|بقال/, car: /بنزين|مواصلات|عربي/, bills: /فواتير|فاتور/, health: /صح|دوا/, school: /تعليم|مدارس|حضان/, clothes: /لبس/, outing: /خروج/, gifts: /هدا?ي/, kids: /أطفال|الولاد|اطفال/, home: /بيت|صيان/};
+function resolveCat(c) { const cs = cats(); const byId = cs.find(x => x.id === c); if (byId) return byId.id; const h = CAT_HINT[c]; const m = h && cs.find(x => h.test(x.name)); return m ? m.id : ''; }
+function localParse(text, who) {
+  const src = normDigits(text || '').replace(/\s+/g, ' ').trim(); if (!src) return [];
+  const VERB = '(?:اشتري|اشترى|هات|جيب|دفعت|دفعنا|صرفت|صرفنا|علينا|استلفت|سلفت|ليا عند|لينا عند|عيد ميلاد|حوشت|حوشنا|حوش|دوا|حباي[ةه]|فكرني|افتكر|لازم|ميعاد|تطعيم|جدد|جدّد|ادفع|احجز|كلم|اتصل)';
+  const parts = src.split(/[،,؛;\n]+|\s+وكمان\s+|\.\s+/).flatMap(p => p.split(new RegExp('\\s+و\\s*(?=' + VERB + ')'))).map(s => s.trim()).filter(Boolean);
+  const out = [];
+  parts.forEach((p, i) => out.push(...parseClause(i ? p.replace(/^و\s*(?=\S{3,})/, '') : p, who)));
+  return out.slice(0, 15);
+}
+function parseClause(p0, who) {
+  let p = p0; const base = {priority: 'normal'};
+  if (/مستعجل|ضروري|بسرعة/.test(p)) { base.priority = 'urgent'; p = p.replace(/مستعجل[ةه]?|ضروري|بسرعة/g, ' '); }
+  else if (/مهم/.test(p)) { base.priority = 'important'; p = p.replace(/مهم[ةه]?/g, ' '); }
+  const dt = parseDateWords(p); if (dt) { base.date = dt.date; p = p.replace(dt.rx, ' '); }
+  const tm = parseTimeWords(p); if (tm) { base.time = tm.time; p = p.replace(tm.rx, ' '); }
+  for (const pr of people()) { const r = new RegExp('(?:^|\\s)(?:ل|لـ|بتاع[ةه]?\\s*|عند\\s*)?' + pr.name + '(?=\\s|$)'); if (r.test(p)) { base.for_whom = pr.id; break; } }
+  if (!base.for_whom && who) base.for_whom = who;
+  const nm = p.match(/(\d+(?:\.\d+)?)\s*(ألف|الف|آلاف|الاف)?/); let amount = nm ? +nm[1] * (nm[2] ? 1000 : 1) : null;
+  const clean = s => s.replace(/(\d+(?:\.\d+)?)\s*(ألف|الف|آلاف|الاف)?\s*(جنيه|جنيه|ج|دولار|ريال)?/g, ' ').replace(/\s+/g, ' ').trim();
+  const stripWho = s => { for (const pr of people()) s = s.replace(new RegExp('(?:^|\\s)(?:ل|لـ)?' + pr.name + '(?=\\s|$)', 'g'), ' '); return s.replace(/\s+/g, ' ').trim(); };
+  const mk = (kind, o) => Object.assign({kind, title: '', amount: null, currency: 'EGP', date: '', time: '', repeat: 'none', for_whom: '', data: {}}, base, o);
+  let m;
+  if ((m = p.match(/عيد ميلاد\s*(.*)/))) {
+    let name = stripWho(clean(m[1])) || (base.for_whom ? person(base.for_whom).name : '');
+    const pr = base.for_whom ? person(base.for_whom) : null; const t = 'عيد ميلاد ' + ((pr && pr.name) || name);
+    const data = {type: 'birthday'}; const am = p0.match(/(?:هيتم|هتتم|هيكمل|هتكمل)\s*(\d+)/); if (am && base.date) data.year = pd(base.date).getFullYear() - +am[1];
+    const ym = normDigits(p0).match(/مواليد\s*(\d{4})/); if (ym) data.year = +ym[1];
+    return [mk('event', {title: t.trim(), repeat: 'yearly', data, remind: [10080, 1440, 0]})];
+  }
+  if (/دوا|حباي[ةه]|شراب|قطر[ةه]|مضاد|جرع[ةه]/.test(p)) {
+    const times = []; const tm2 = normDigits(p0).match(/(\d{1,2})\s*(?:الصبح|ص)/); const tm3 = normDigits(p0).match(/(\d{1,2})\s*(?:بالليل|بليل|م)/);
+    if (tm2) times.push(pad(+tm2[1]) + ':00'); if (tm3) times.push(pad((+tm3[1] % 12) + 12) + ':00'); if (base.time && !times.length) times.push(base.time); if (!times.length) times.push('09:00');
+    const dm = p0.match(/(\d+(?:\.\d+)?)\s*(مل|ملي|حباي[ةه]|نقط[ةه]?)/); const days = normDigits(p0).match(/لمد[ةه]\s*(\d+)\s*(يوم|أيام|ايام)/);
+    const start = base.date || today();
+    return [mk('med', {title: stripWho(p.replace(/(\d+(?:\.\d+)?)\s*(مل|ملي|حباي[ةه]|نقط[ةه]?)/, ' ').replace(/لمد[ةه]\s*\d+\s*(يوم|أيام|ايام)/, ' ').replace(/(\d{1,2})\s*(الصبح|ص|بالليل|بليل|م)(?=\s|$)/g, ' ').replace(/\sو\s/g, ' ').replace(/\s+/g, ' ')).trim() || 'دوا', date: start, time: '', repeat: 'daily', data: {dose: dm ? dm[0] : '', times: times.sort(), until: days ? addDays(start, +days[1] - 1) : ''}, remind: [0]})];
+  }
+  if (/علينا|استلفت|استلفنا|مديونين/.test(p)) { const party = (p.match(/(?:^|\s)(?:من\s*|لـ?\s*)([^\s\d]{2,})(?=\s|$)/) || [])[1] || ''; return [mk('debt', {title: party ? 'دين لـ ' + party : 'دين', amount, data: {dir: 'we_owe', party, paid: 0}})]; }
+  if (/سلفت|ليا عند|لينا عند|ليه عندي|مديون ل(?:نا|يا)/.test(p)) { const party = (p.match(/(?:سلفت|عند)\s*([^\s\d]+)/) || [])[1] || ''; return [mk('debt', {title: party ? 'سلفة لـ ' + party : 'سلفة', amount, data: {dir: 'owed_to_us', party, paid: 0}})]; }
+  if (/حوش/.test(p)) { const t = clean(p.replace(/حوشت|حوشنا|حوش|عشان|علشان|لل?/g, ' ')) || 'حوشة'; return [mk('saving', {title: t, data: {saved: amount || 0, target: 0}})]; }
+  if (/جرام|جم دهب|دهب|ذهب|شهاد[ةه]|دولار/.test(p) && /اشتريت|اشترينا|حطينا|عملنا|شهاد[ةه]|جرام/.test(p)) {
+    if (/شهاد[ةه]/.test(p)) return [mk('invest', {title: 'شهادة ' + (clean(p.replace(/شهاد[ةه]|اشتريت|اشترينا|حطينا|عملنا|في|ب/g, ' ')) || ''), amount, data: {type: 'certificate'}})];
+    if (/دولار/.test(p)) return [mk('invest', {title: 'دولار', amount, currency: 'USD', data: {type: 'usd'}})];
+    const k = (p.match(/عيار\s*(\d{2})/) || [])[1] || 21; return [mk('invest', {title: `دهب عيار ${k}`, amount: null, data: {type: 'gold', grams: amount, karat: +k}})];
+  }
+  if (/دفعت|دفعنا|صرفت|صرفنا|اشتريت|اشترينا|بكام|ب\s*\d/.test(p) && amount != null) {
+    let method = ''; for (const me of methods()) if (p.includes(me.name)) { method = me.id; p = p.replace(me.name, ' '); }
+    if (!method && /فيزا|كارت|بطاق[ةه]/.test(p)) method = (methods().find(x => /فيزا|كارت|كريدت/.test(x.name)) || {}).id || '';
+    if (!method && /كاش/.test(p)) method = (methods().find(x => /كاش/.test(x.name)) || {}).id || 'cash';
+    const t = stripWho(clean(p.replace(/دفعت|دفعنا|صرفت|صرفنا|اشتريت|اشترينا|بكام|فيزا|كاش|بالكارت|كارت|بال|في|على|ب(?=\s)/g, ' ')));
+    let category = ''; for (const [c, r] of CAT_KW) if (r.test(p0)) { category = resolveCat(c); break; }
+    return [mk('expense', {title: t || (category ? catOf(category).name : 'مصروف'), amount, category, method, date: base.date || today(), money_of: 'home'})];
+  }
+  if ((m = p.match(/(?:اشتري|اشترى|هات|جيب|محتاجين|ناقص|ناقصنا|خلص)\s*(.*)/)) || /^(لبن|عيش|بيض|رز|سكر|زيت|شاي|جبن|فاكه|خضار)/.test(p)) {
+    const rest = m ? m[1] : p;
+    return stripWho(rest).split(/\s+و\s*|\s*،\s*/).map(s => s.trim()).filter(Boolean).map(s => { const q = s.match(/(\d+(?:\.\d+)?)\s*(كيلو|لتر|علب[ةه]|كيس|طبق|رغيف|كرتون[ةه]|حتت?[ةه]?)?/); return mk('shop', {title: s.replace(/(\d+(?:\.\d+)?)\s*(كيلو|لتر|علب[ةه]|كيس|طبق|رغيف|كرتون[ةه]|حتت?[ةه]?)?/, ' ').replace(/\s+/g, ' ').trim(), qty: q ? +q[1] : null, unit: q && q[2] ? q[2] : '', for_whom: base.for_whom || 'home'}); }).filter(x => x.title);
+  }
+  if (/تطعيم|تطعيم[ةه]|حقن[ةه]/.test(p)) return [mk('vaccine', {title: clean(stripWho(p.replace(/تطعيم[ةه]?|ميعاد/g, ' '))) || 'تطعيمة', remind: [10080, 1440, 0]})];
+  if (/فاتور[ةه]/.test(p)) return [mk('event', {title: clean(p) || 'فاتورة', amount, data: {type: 'bill'}, remind: [4320, 0]})];
+  if (/ميعاد|دكتور|كشف/.test(p) && base.date) return [mk('event', {title: clean(p.replace(/ميعاد/g, ' ')).trim() || 'ميعاد', data: {type: 'appointment'}, remind: [1440, 60]})];
+  const t = p.replace(/فكرني|افتكر|لازم|محتاج|عايز|عايزين/g, ' ').replace(/\s+/g, ' ').trim();
+  return t ? [mk('task', {title: t, amount: null, remind: base.date ? [1440, 0] : []})] : [];
+}
+
+/* ---------- DEMO: fake backend in localStorage ---------- */
+const Fake = DEMO ? (() => {
+  const KEY = 'bayt_demo_db_v1'; let db = null; let memOnly = false;
+  try { localStorage.setItem(KEY + '_t', '1'); localStorage.removeItem(KEY + '_t'); } catch (e) { memOnly = true; }
+  const save = () => { if (memOnly) return true; try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { return false; } };
+  const err = (s, m) => { const e = new Error(m); e.status = s; return e; };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const tok = () => 'demo_' + uuid().replace(/-/g, '');
+  function init() { try { db = memOnly ? db : JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { db = null; } if (!db || !db.users) { db = seed(); save(); } }
+  function reset() { try { localStorage.removeItem(KEY); } catch (e) {} db = null; }
+  const userBy = t => db.users.find(u => u.token === t);
+  const canSee = (it, u) => !it.private || it.created_by === u.id;
+  const pubUser = u => ({id: u.id, name: u.name, role: u.role});
+  async function handle(method, path, body, opts = {}) {
+    if (!db) init();
+    await sleep(60 + Math.random() * 90);
+    if (navigator.onLine === false) throw err(0, 'offline');
+    const url = new URL(path, 'http://demo.local'); const p = url.pathname;
+    if (p === '/api/version') return {version: VERSION};
+    if (p === '/api/state') return {setup: db.users.length > 0};
+    if (p === '/api/setup') { if (db.users.length) throw err(409, 'exists'); const u = {id: 'u_' + uuid().slice(0, 8), name: body.name, role: 'admin', token: tok()}; db.users.push(u); save(); return {token: u.token, user: pubUser(u)}; }
+    if (p === '/api/join') { const inv = db.invites[body.code]; if (!inv || inv.used_by || inv.expires_at < Date.now()) throw err(410, 'bad code'); const u = {id: 'u_' + uuid().slice(0, 8), name: body.name, role: 'member', token: tok()}; db.users.push(u); inv.used_by = u.id; save(); return {token: u.token, user: pubUser(u)}; }
+    if (p === '/api/relink') { const u = userBy(body.token); if (!u) throw err(401, 'bad'); return {ok: true, user: pubUser(u)}; }
+    const me = userBy(S.token); if (!me) throw err(401, 'unauthorized');
+    if (p === '/api/me') return {user: pubUser(me), users: db.users.map(u => ({id: u.id, name: u.name})), settings: Object.assign({}, db.settings, {groq: !!db.groq_key})};
+    if (p === '/api/invite') { const code = uuid().replace(/-/g, '').slice(0, 10); db.invites[code] = {created_by: me.id, expires_at: Date.now() + 7 * 864e5, used_by: null}; save(); return {code}; }
+    if (p === '/api/sync') { const since = +url.searchParams.get('since') || 0; const items = Object.values(db.items).filter(it => (it._srv || 0) > since && canSee(it, me)).map(it => { const o = Object.assign({}, it); delete o._srv; return o; }); return {now: Date.now(), items, settings: Object.assign({}, db.settings)}; }
+    if (p === '/api/items' && method === 'POST') {
+      const now = Date.now();
+      for (const raw of (body.items || [])) { if (!raw || !raw.id) continue; const ex = db.items[raw.id]; if (ex && ex.private && ex.created_by !== me.id) continue; if (ex && (ex.updated_at || 0) > (raw.updated_at || 0)) continue; const it = Object.assign({}, raw, {created_by: (ex && ex.created_by) || raw.created_by || me.id, _srv: now}); db.items[it.id] = it; }
+      if (!save()) throw err(507, 'مساحة النسخة التجريبية خلصت — دوس «ابدأ من جديد»'); return {ok: true, now};
+    }
+    if (p === '/api/settings') { if (body.key === 'groq_key') db.groq_key = body.value || ''; else db.settings[body.key] = body.value; save(); return {ok: true}; }
+    if (p === '/api/files' && method === 'POST') {
+      const f = body.get('file'); if (!f) throw err(400, 'no file');
+      let dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+      let mime = f.type || 'application/octet-stream';
+      if (/^image\//.test(mime) && f.size > 250000 && !/svg/.test(mime)) { try { const bmp = await createImageBitmap(f); const sc = Math.min(1, 1280 / Math.max(bmp.width, bmp.height)); const c = document.createElement('canvas'); c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); dataUrl = c.toDataURL('image/jpeg', .75); mime = 'image/jpeg'; } catch (e) {} }
+      if (dataUrl.length > 2.2e6) throw err(413, 'الملف كبير على النسخة التجريبية (الحد حوالي ١.٥ ميجا)');
+      const key = 'f/' + uuid(); db.files[key] = dataUrl; const now = Date.now();
+      const it = normItem(newItem('file', {id: uuid(), title: body.get('title') || f.name, for_whom: body.get('for_whom') || '', private: body.get('private') === '1' ? 1 : 0, data: {key, name: f.name, mime, size: f.size}, created_by: me.id, created_at: now, updated_at: now}));
+      db.items[it.id] = Object.assign({}, it, {_srv: now});
+      if (!save()) { delete db.files[key]; delete db.items[it.id]; throw err(413, 'مساحة النسخة التجريبية مش كفاية للملف ده'); }
+      return it;
+    }
+    if (p === '/api/voice') { await sleep(700); const text = 'اشتري لبن وعيش وبيض، ودفعت 350 بنزين بالفيزا، وعيد ميلاد تيا يوم 31 ديسمبر'; return {text, items: localParse(text, opts.headers && opts.headers['X-Who']), note: '🧪 في النسخة التجريبية مفيش تحويل صوت حقيقي — دي جملة مثال. جرّب تكتب وأنا أفهمها.'}; }
+    if (p === '/api/parse') { await sleep(400); return {text: body.text, items: localParse(body.text, body.who)}; }
+    if (p === '/api/push/key') return {key: 'BDemoKeyNotReal'};
+    if (p === '/api/push/subscribe' || p === '/api/push/unsubscribe') return {ok: true};
+    if (p === '/api/push/test') return {ok: true, sent: 0};
+    throw err(404, 'not found');
+  }
+  function fileData(k) { if (!db) init(); return db.files[k] || ''; }
+  function demoToken() { if (!db) init(); return db.users[0].token; }
+
+  function svgCard(title, lines, color) {
+    const rows = lines.map((l, i) => `<text x="380" y="${150 + i * 46}" font-size="26" text-anchor="end" fill="#3a2e25">${l}</text><line x1="20" y1="${162 + i * 46}" x2="380" y2="${162 + i * 46}" stroke="#e3d7c9"/>`).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="${190 + lines.length * 46}" viewBox="0 0 400 ${190 + lines.length * 46}"><rect width="100%" height="100%" rx="22" fill="#fffaf3"/><rect width="100%" height="96" rx="22" fill="${color}"/><text x="380" y="62" font-size="32" font-weight="bold" text-anchor="end" fill="#fff" font-family="sans-serif">${title}</text>${rows}</svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  function seed() {
+    const T = today(), now = Date.now(); const td = pd(T).getDate();
+    const D = n => addDays(T, n);
+    const cm = d => `${T.slice(0, 7)}-${pad(Math.min(d, td))}`;
+    const lmBase = addMonths(T.slice(0, 8) + '01', -1); const lmLen = new Date(pd(lmBase).getFullYear(), pd(lmBase).getMonth() + 1, 0).getDate();
+    const lm = d => `${lmBase.slice(0, 7)}-${pad(Math.min(d, lmLen))}`;
+    const bd = (n, y) => `${y}-${D(n).slice(5)}`;
+    const U1 = 'u_momen', U2 = 'u_taqa';
+    const items = {}; let k = 0;
+    const add = (kind, o) => { const it = normItem(newItem(kind, Object.assign({id: uuid(), created_by: U1, created_at: now - 864e5 * 3 + (k++) * 1000, updated_at: now - 1000 + k, _srv: now - 1000 + k}, o))); it._srv = now - 1000 + k; items[it.id] = it; return it; };
+    // shopping
+    add('shop', {title: 'لبن', qty: 2, unit: 'لتر', for_whom: 'home'});
+    add('shop', {title: 'عيش بلدي', qty: 10, unit: 'رغيف', for_whom: 'home'});
+    add('shop', {title: 'بيض', qty: 1, unit: 'طبق', for_whom: 'home'});
+    add('shop', {title: 'حفاضات مقاس ٤', qty: 1, unit: 'كرتونة', for_whom: 'tia', priority: 'urgent', created_by: U2});
+    add('shop', {title: 'رز', qty: 2, unit: 'كيلو', for_whom: 'home'});
+    add('shop', {title: 'جبنة رومي', qty: 0.25, unit: 'كيلو', for_whom: 'home', created_by: U2});
+    add('shop', {title: 'مسحوق غسيل', qty: 1, unit: 'كيس', for_whom: 'home', priority: 'important'});
+    add('shop', {title: 'فاكهة للين (موز وتفاح)', for_whom: 'leen', created_by: U2});
+    add('shop', {title: 'شفرات حلاقة', for_whom: 'momen'});
+    add('shop', {title: 'سكر', qty: 2, unit: 'كيلو', for_whom: 'home', status: 'done'});
+    add('shop', {title: 'شاي', qty: 1, unit: 'علبة', for_whom: 'home', status: 'done'});
+    // tasks
+    add('task', {title: 'تجديد رخصة العربية', for_whom: 'momen', date: D(3), priority: 'urgent', remind: [4320, 1440, 0]});
+    add('task', {title: 'ادفع فاتورة النت (WE)', for_whom: 'home', date: D(2), priority: 'important', amount: 720, remind: [1440, 0]});
+    add('task', {title: 'احجز دكتور أسنان', for_whom: 'taqa', date: D(6), created_by: U2, remind: [1440]});
+    add('task', {title: 'تصليح حنفية المطبخ', for_whom: 'home', priority: 'normal'});
+    add('task', {title: 'هدية عيد ميلاد تيا', for_whom: 'tia', date: D(9), priority: 'important', remind: [1440]});
+    add('task', {title: 'اجتماع أولياء الأمور في حضانة لين', for_whom: 'leen', date: D(5), time: '10:00', remind: [1440, 60]});
+    add('task', {title: 'جدّد اشتراك النادي', for_whom: 'home', date: D(-2), priority: 'important'});
+    add('task', {title: 'غيّر فلتر المية', for_whom: 'home', status: 'done', date: D(-4)});
+    add('task', {title: 'مفاجأة لعيد ميلاد تقى 🤫', for_whom: 'taqa', date: D(70), private: 1, remind: [10080]});
+    add('note', {title: 'ملاحظة خاصة بتقى', for_whom: 'taqa', private: 1, created_by: U2, notes: 'مش المفروض مؤمن يشوفها'});
+    // expenses this month
+    const E = (title, amount, category, day, method, paid_by, money_of = 'home', for_whom = '') => add('expense', {title, amount, category, date: cm(day), method, paid_by, money_of, for_whom});
+    E('سوبر ماركت (كارفور)', 2350, 'food', 1, 'nbe', 'momen'); E('إيجار الحضانة', 4500, 'school', 2, 'instapay', 'momen', 'home', 'leen'); E('خضار وفاكهة', 640, 'food', 4, 'cash', 'taqa');
+    E('لحمة ٣ كيلو', 1450, 'food', 6, 'cash', 'taqa'); E('بنزين ٩٢', 800, 'car', 7, 'cib', 'momen', 'personal', 'momen'); E('فاتورة الكهربا', 1150, 'bills', 8, 'instapay', 'momen');
+    E('كشف دكتور أطفال', 600, 'health', 9, 'cash', 'taqa', 'home', 'tia'); E('صيدلية', 385, 'health', 9, 'nbe', 'taqa', 'home', 'tia'); E('حفاضات', 1200, 'kids', 11, 'nbe', 'momen', 'home', 'tia');
+    E('عشا برّه', 1850, 'outing', 12, 'cib', 'momen'); E('شحن موبايل', 300, 'bills', 13, 'cash', 'taqa', 'personal', 'taqa'); E('أوبر', 260, 'car', 14, 'cib', 'momen', 'personal', 'momen');
+    E('لبس شتوي للبنات', 2200, 'clothes', 15, 'nbe', 'taqa', 'home', 'leen'); E('هدية فرح', 900, 'gifts', 16, 'cash', 'momen', 'outside'); E('طلبات', 520, 'outing', 17, 'instapay', 'taqa');
+    E('سوبر ماركت', 1480, 'food', 18, 'nbe', 'taqa'); E('بنزين ٩٢', 800, 'car', 19, 'cib', 'momen', 'personal', 'momen');
+    add('income', {title: 'المرتب', amount: 42000, category: 'salary', date: cm(1), paid_by: 'momen', method: 'nbe'});
+    add('income', {title: 'شغل إضافي (فريلانس)', amount: 6000, category: 'other', date: cm(10), paid_by: 'momen', method: 'instapay'});
+    // last month
+    const L = (title, amount, category, day, method, paid_by, money_of = 'home') => add('expense', {title, amount, category, date: lm(day), method, paid_by, money_of});
+    L('سوبر ماركت', 2600, 'food', 2, 'nbe', 'momen'); L('إيجار الحضانة', 4500, 'school', 2, 'instapay', 'momen'); L('خضار وفاكهة', 720, 'food', 5, 'cash', 'taqa'); L('بنزين ٩٢', 1600, 'car', 8, 'cib', 'momen', 'personal');
+    L('فاتورة الكهربا', 1380, 'bills', 9, 'instapay', 'momen'); L('النت', 720, 'bills', 10, 'instapay', 'momen'); L('حفاضات ولبن أطفال', 1650, 'kids', 12, 'nbe', 'taqa'); L('خروجة الجمعة', 1100, 'outing', 14, 'cib', 'momen');
+    L('صيانة التكييف', 950, 'home', 18, 'cash', 'momen'); L('لحمة وفراخ', 1900, 'food', 20, 'cash', 'taqa'); L('جزمة للين', 1300, 'clothes', 23, 'nbe', 'taqa'); L('سوبر ماركت', 1750, 'food', 27, 'nbe', 'taqa');
+    add('income', {title: 'المرتب', amount: 42000, category: 'salary', date: lm(1), paid_by: 'momen', method: 'nbe'});
+    // debts
+    add('debt', {title: 'قسط التكييف (B.TECH)', amount: 12000, date: D(8), data: {dir: 'we_owe', party: 'B.TECH', paid: 7500}, remind: [4320, 0], for_whom: 'home'});
+    add('debt', {title: 'سلفة من أحمد', amount: 3000, date: monthKey(addMonths(T.slice(0, 8) + '01', 1)) + '-01', data: {dir: 'we_owe', party: 'أحمد', paid: 1000}, remind: [1440]});
+    add('debt', {title: 'سلفة لخالد', amount: 2500, date: D(20), data: {dir: 'owed_to_us', party: 'خالد', paid: 0}});
+    add('debt', {title: 'فلوس الجمعية من سارة', amount: 1500, data: {dir: 'owed_to_us', party: 'سارة', paid: 500}, created_by: U2});
+    // savings
+    add('saving', {title: 'مصيف الصيف ☀️', currency: 'EGP', date: `${pd(T).getFullYear() + 1}-07-01`, data: {target: 30000, saved: 12500}, for_whom: 'home'});
+    add('saving', {title: 'فلوس الطوارئ', data: {target: 50000, saved: 31000}, for_whom: 'home'});
+    // investments
+    add('invest', {title: 'دهب عيار ٢١ (غوايش)', date: '2025-03-10', amount: 82000, data: {type: 'gold', grams: 20, karat: 21, rate: 4100}, for_whom: 'taqa'});
+    add('invest', {title: 'سبيكة ٥ جرام', date: '2025-11-02', amount: 28500, data: {type: 'gold', grams: 5, karat: 24, rate: 5700}, for_whom: 'leen'});
+    add('invest', {title: 'دولارات', date: '2025-06-15', amount: 1500, currency: 'USD', data: {type: 'usd', rate: 49.6}});
+    add('invest', {title: 'شهادة البنك الأهلي ٣ سنين', date: addDays(D(45), -1095), amount: 100000, data: {type: 'certificate', bank: 'البنك الأهلي', returnPct: 19, maturity: D(45)}, remind: [20160, 10080]});
+    // events
+    add('event', {title: 'عيد ميلاد تيا', for_whom: 'tia', date: bd(12, 2024), repeat: 'yearly', data: {type: 'birthday', year: 2024}, remind: [10080, 1440, 0]});
+    add('event', {title: 'عيد ميلاد لين', for_whom: 'leen', date: bd(40, 2021), repeat: 'yearly', data: {type: 'birthday', year: 2021}, remind: [10080, 1440, 0]});
+    add('event', {title: 'عيد ميلاد تقى', for_whom: 'taqa', date: bd(71, 1997), repeat: 'yearly', data: {type: 'birthday', year: 1997}, remind: [10080, 1440, 0]});
+    add('event', {title: 'عيد ميلاد مؤمن', for_whom: 'momen', date: bd(-60, 1993), repeat: 'yearly', data: {type: 'birthday', year: 1993}, remind: [1440, 0]});
+    add('event', {title: 'عيد جوازنا', for_whom: 'home', date: bd(25, 2019), repeat: 'yearly', data: {type: 'anniversary', year: 2019}, remind: [10080, 1440]});
+    add('event', {title: 'ميعاد دكتور الأطفال (متابعة)', for_whom: 'tia', date: D(6), time: '17:30', data: {type: 'appointment'}, remind: [1440, 120]});
+    add('event', {title: 'فاتورة الكهربا', for_whom: 'home', date: lm(20), repeat: 'monthly', amount: 1200, data: {type: 'bill'}, remind: [4320, 0]});
+    add('event', {title: 'قسط المدرسة التاني للين', for_whom: 'leen', date: D(33), amount: 18500, data: {type: 'bill'}, priority: 'important', remind: [10080, 1440]});
+    // vaccines (Egypt MoH schedule)
+    add('vaccine', {title: 'الحصبة والحصبة الألمانية والنكاف (MMR)', for_whom: 'tia', date: addDays(bd(12, 2024), 365), data: {dose: 'الجرعة الأولى — ١٢ شهر', card_date: addDays(bd(12, 2024), 366)}, status: 'done'});
+    add('vaccine', {title: 'فيتامين أ', for_whom: 'tia', date: D(-5), data: {dose: '١٨ شهر'}, remind: [1440, 0], priority: 'important'});
+    add('vaccine', {title: 'MMR + الثلاثي البكتيري (منشطة)', for_whom: 'tia', date: D(10), data: {dose: 'الجرعة التانية — ١٨ شهر'}, remind: [10080, 1440, 0]});
+    add('vaccine', {title: 'شلل الأطفال (منشطة)', for_whom: 'tia', date: D(10), data: {dose: '١٨ شهر'}, remind: [10080, 1440, 0]});
+    add('vaccine', {title: 'الأنفلونزا الموسمية', for_whom: 'leen', date: D(-20), data: {dose: 'جرعة سنوية'}, remind: [1440]});
+    add('vaccine', {title: 'الثلاثي البكتيري (قبل المدرسة)', for_whom: 'leen', date: D(95), data: {dose: 'منشطة ٤–٦ سنين'}, remind: [10080, 1440]});
+    add('vaccine', {title: 'الالتهاب الكبدي A', for_whom: 'leen', date: D(-300), data: {dose: 'الجرعة التانية', card_date: D(-298)}, status: 'done'});
+    // meds
+    add('med', {title: 'شراب الكحة', for_whom: 'tia', date: D(-2), repeat: 'daily', data: {dose: '5 مل', times: ['08:00', '20:00'], until: D(3)}, remind: [0]});
+    add('med', {title: 'فيتامين د نقط', for_whom: 'tia', date: D(-40), repeat: 'daily', data: {dose: '٢ نقطة', times: ['10:00'], until: D(50)}, remind: [0]});
+    // notes
+    add('note', {title: 'مقاسات الولاد', for_whom: 'home', notes: 'لين: لبس ٥–٦ سنين، جزمة ٢٩\nتيا: لبس ١٨–٢٤ شهر، جزمة ٢٢'});
+    // files
+    const files = {};
+    const fA = 'f/demo-vaccine-card', fB = 'f/demo-ac-invoice';
+    files[fA] = svgCard('كارت تطعيم تيا 💉', ['الدرن (BCG) — ✓', 'شلل الأطفال — ✓ ✓ ✓', 'الخماسي — ✓ ✓ ✓', 'الحصبة MMR — ✓', 'المنشطة ١٨ شهر — ⏳'], '#3D7CC9');
+    files[fB] = svgCard('فاتورة التكييف 🧾', ['B.TECH — تكييف ١.٥ حصان', 'الإجمالي: 32,000 ج.م', 'مقدم: 8,000', 'قسط شهري: 1,500 × 16'], '#C8553D');
+    add('file', {title: 'كارت تطعيم تيا', for_whom: 'tia', data: {key: fA, name: 'tia-vaccines.svg', mime: 'image/svg+xml', size: files[fA].length}});
+    add('file', {title: 'فاتورة التكييف والضمان', for_whom: 'home', data: {key: fB, name: 'ac-invoice.svg', mime: 'image/svg+xml', size: files[fB].length}});
+    return {users: [{id: U1, name: 'مؤمن', role: 'admin', token: 'demo_momen_token'}, {id: U2, name: 'تقى', role: 'member', token: 'demo_taqa_token'}], invites: {}, items, files,
+      settings: {people: DEF.people, cats: DEF.cats, methods: [{id: 'cash', name: 'كاش'}, {id: 'nbe', name: 'فيزا الأهلي'}, {id: 'cib', name: 'كريدت CIB'}, {id: 'instapay', name: 'إنستاباي'}], rates: DEF.rates}, groq_key: ''};
+  }
+  return {init, reset, handle, fileData, demoToken};
+})() : null;
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+qa/shots/
+qa/shots_review/
+node_modules/
+.wrangler/

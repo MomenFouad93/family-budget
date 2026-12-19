@@ -1,0 +1,16 @@
+{
+  "name": "bayt",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "bayt-db" }],
+  "kv_namespaces": [{ "binding": "FILES" }],
+  "ai": { "binding": "AI" },
+  "triggers": { "crons": ["*/30 * * * *"] },
+  "observability": { "enabled": true }
+}
